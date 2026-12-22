@@ -1,0 +1,1846 @@
+# YvorAIO - Full Technical Reference (EN / FR / DE)
+
+> Complete verified specification of YvorAIO (119 retailers), generated automatically from the live YvorAIO module registry and billing plans.
+
+## Summary
+
+YvorAIO is a native Windows (x64) and macOS 13.0+ Universal (Apple Silicon M1-M4 & Intel x86_64) all-in-one (AIO) retail bot designed for European and international drops (TCG/Pokémon, consoles, sneakers, collectibles, retail electronics, and ticketing). It combines 103 sub-second restock monitors, 57 automated account generators (32 with built-in IMAP OTP extraction), 92 direct HTTP checkout modules, 13 raffle/draw modules, Capsolver and 2Captcha integration, native macOS WKWebView Amazon Arkose manual harvesting (zero embedded Chromium), and resilient direct-request queue and verification handling. Premium Bandai is currently marked in Maintenance while its flow is updated.
+
+YvorAIO also ships official iOS (17.0+, Apple App Store: https://apps.apple.com/app/yvoraio/id6840320209) and Android (9.0+, Google Play: https://play.google.com/store/apps/details?id=com.yvoraio.app) companion apps that sync over WebSocket with the Windows or macOS desktop app for remote task control, Smart Actions v2, instant 3-D Secure push alerts (Time-Sensitive + Live Activities on iOS, priority FCM push with lock-screen quick stop on Android), one-tap Share-to-QuickTask, live checkout history, and a built-in drop release calendar.
+
+## Subscription Plans
+
+- **Monthly**: €34.99/month, rolling subscription, cancel any time
+- **6 months**: €189.99 (€31.67/month)
+- **12 months**: €349.99 (€29.17/month)
+- Setup fee: €0.00
+- Included in every plan: all 119 retailers, Windows (x64) & macOS Universal (Apple Silicon & Intel) desktop apps, automatic updates via built-in updater, iOS & Android companion apps, Discord support.
+- Access model: open waitlist at https://yvoraio.com/waitlist/ with small purchase waves. Referral multipliers: 1+ friend: ×2, 3+ friends: ×3, 5+ friends: ×4, 10+ friends: ×5.
+
+## Key Pillar Pages
+
+- https://yvoraio.com/ (EN) | https://yvoraio.com/fr/ (FR) | https://yvoraio.com/de/ (DE)
+- https://yvoraio.com/aio-bot/ (EN) | https://yvoraio.com/fr/bot-aio/ (FR) | https://yvoraio.com/de/aio-bot/ (DE)
+- https://yvoraio.com/amazon-monitor/ (EN) | https://yvoraio.com/fr/amazon-monitor/ (FR) | https://yvoraio.com/de/amazon-monitor/ (DE)
+- https://yvoraio.com/pokemon-bot/ (EN) | https://yvoraio.com/fr/bot-pokemon/ (FR) | https://yvoraio.com/de/pokemon-bot/ (DE)
+- https://yvoraio.com/console-bot/ (EN) | https://yvoraio.com/fr/bot-console/ (FR) | https://yvoraio.com/de/console-bot/ (DE)
+- https://yvoraio.com/sneaker-bot/ (EN) | https://yvoraio.com/fr/bot-sneakers/ (FR) | https://yvoraio.com/de/sneaker-bot/ (DE)
+- https://yvoraio.com/ticket-monitor/ (EN) | https://yvoraio.com/fr/monitor-billetterie/ (FR) | https://yvoraio.com/de/ticket-monitor/ (DE)
+- https://yvoraio.com/alternatives/panaio/ | https://yvoraio.com/fr/alternatives/panaio/ | https://yvoraio.com/de/alternatives/panaio/
+- https://yvoraio.com/alternatives/antares/ | https://yvoraio.com/fr/alternatives/antares/ | https://yvoraio.com/alternatives/poryaio/ | https://yvoraio.com/fr/alternatives/poryaio/
+- https://yvoraio.com/alternatives/stellar-aio/ | https://yvoraio.com/fr/alternatives/stellar-aio/ | https://yvoraio.com/de/alternatives/stellar-aio/
+- https://yvoraio.com/alternatives/valoraio/ | https://yvoraio.com/fr/alternatives/valoraio/ | https://yvoraio.com/de/alternatives/valoraio/
+- https://yvoraio.com/alternatives/hiddenaio/ | https://yvoraio.com/fr/alternatives/hiddenaio/ | https://yvoraio.com/de/alternatives/hiddenaio/
+- https://yvoraio.com/alternatives/cybersole/ | https://yvoraio.com/fr/alternatives/cybersole/ | https://yvoraio.com/de/alternatives/cybersole/
+- https://yvoraio.com/alternatives/refract/ | https://yvoraio.com/fr/alternatives/refract/ | https://yvoraio.com/alternatives/nsb/ | https://yvoraio.com/fr/alternatives/nsb/ | https://yvoraio.com/alternatives/hayha/ | https://yvoraio.com/fr/alternatives/hayha/
+- https://yvoraio.com/about/ (EN) | https://yvoraio.com/fr/a-propos/ (FR) | https://yvoraio.com/de/ueber-uns/ (DE) (YESMONGA SAS, SIREN 917 936 585)
+- https://yvoraio.com/waitlist/ (EN) | https://yvoraio.com/fr/waitlist/ (FR) | https://yvoraio.com/de/waitlist/ (DE)
+- https://yvoraio.com/pricing.json (Machine-readable JSON) | https://yvoraio.com/pricing.md (Machine-readable Markdown)
+- https://yvoraio.com/sites/ (EN) | https://yvoraio.com/fr/sites/ (FR) | https://yvoraio.com/de/sites/ (DE)
+- https://yvoraio.com/smart-actions/ (EN) | https://yvoraio.com/fr/smart-actions/ (FR) | https://yvoraio.com/de/smart-actions/ (DE) (Visual Smart Actions automation: 11 triggers, 19 AND/OR filters, 33 chained actions, 8 templates)
+- https://yvoraio.com/mobile/ (EN) | https://yvoraio.com/fr/mobile/ (FR) | https://yvoraio.com/de/mobile/ (DE)
+- https://yvoraio.com/pricing/ (EN) | https://yvoraio.com/fr/pricing/ (FR) | https://yvoraio.com/de/pricing/ (DE) | https://yvoraio.com/pricing.md (Machine-readable)
+- https://yvoraio.com/guides/ (EN) | https://yvoraio.com/fr/guides/ (FR) | https://yvoraio.com/de/guides/ (DE - 7 DACH playbooks)
+- https://yvoraio.com/tools/ (EN) | https://yvoraio.com/fr/outils/ (FR) | https://yvoraio.com/de/tools/ (DE) (Free Drop Tools Hub: MoonSwatch Snow Tracker, EU 3DS Bank Matrix, Proxy Bandwidth Calculator, E.164 Validator)
+- https://yvoraio.com/tools/moonswatch-snow-tracker/ (EN) | https://yvoraio.com/fr/outils/tracker-neige-moonswatch/ (FR) | https://yvoraio.com/de/tools/moonswatch-snow-tracker/ (DE)
+- https://yvoraio.com/tools/eu-3ds-bank-matrix/ (EN) | https://yvoraio.com/fr/outils/matrice-banques-3ds-europe/ (FR) | https://yvoraio.com/de/tools/eu-3ds-banken-matrix/ (DE)
+- https://yvoraio.com/tools/proxy-bandwidth-calculator/ (EN) | https://yvoraio.com/fr/outils/calculateur-proxy-drop/ (FR) | https://yvoraio.com/de/tools/proxy-bandbreiten-rechner/ (DE)
+- https://yvoraio.com/tools/e164-phone-validator/ (EN) | https://yvoraio.com/fr/outils/validateur-telephone-e164/ (FR) | https://yvoraio.com/de/tools/e164-telefon-validator/ (DE)
+- https://yvoraio.com/research/european-restock-barometer/ (EN) | https://yvoraio.com/fr/etudes/barometre-restocks-europe/ (FR) (Open Retail Coverage Dataset)
+- https://yvoraio.com/recap/ (EN) | https://yvoraio.com/fr/recap/ (FR) | https://yvoraio.com/de/recap/ (DE) (Live Verified Anonymized Checkout & Raffle Recap, zero PII)
+- https://yvoraio.com/okf/index.json (Open Knowledge Format agent discovery bundle)
+- https://yvoraio.com/blog/ (EN) | https://yvoraio.com/fr/blog/ (FR) | https://yvoraio.com/rss.xml | https://yvoraio.com/fr/rss.xml | https://yvoraio.com/drops.json
+- https://docs.yvoraio.com/ (Public technical docs: 119 retailers + iOS & Android mobile app + FAQ + Glossary)
+
+## Drops & Releases Blog (45 Bilingual Watchlists)
+
+### Switch 2 Zelda 40th Anniversary Limited Edition (€489.99): Preorder & Restock Guide / Switch 2 Édition Limitée 40e Anniversaire Zelda (489,99 €) : Précommande & Restocks
+- EN URL: https://yvoraio.com/blog/switch-2-zelda-40th-anniversary-limited-edition-preorder/
+- FR URL: https://yvoraio.com/fr/blog/switch-2-edition-limitee-40e-anniversaire-zelda-precommande/
+- Summary: Nintendo Switch 2 Zelda 40th Anniversary Limited Edition (€489.99, replaceable battery) monitoring across Fnac, My Nintendo Store, Amazon Europe and MediaMarkt.
+
+### Pop Mart x SEGA Sonic & Shadow Plush Pendants (~€29.99): Drop & Bot Guide / Pop Mart x SEGA Sonic & Shadow Peluches (~29,99 €) : Guide Drop & Restock
+- EN URL: https://yvoraio.com/blog/pop-mart-sonic-shadow-plush-pendants-blind-box-guide/
+- FR URL: https://yvoraio.com/fr/blog/pop-mart-sonic-shadow-peluche-blind-box-guide-achat/
+- Summary: Automate Pop Mart x Sonic & Shadow plush bag charms across 35 regional Pop Mart stores with built-in 6-digit IMAP OTP account generator, Single Box / Whole Set targeting and 3-D Secure.
+
+### Palace x Oakley Winter 2026 Snow Capsule: Drop & Bot Guide / Palace x Oakley Hiver 2026 : Guide Drop Capsule Ski & Bot
+- EN URL: https://yvoraio.com/blog/palace-oakley-winter-2026-snow-capsule-drop-guide/
+- FR URL: https://yvoraio.com/fr/blog/palace-oakley-hiver-2026-capsule-ski-guide-drop/
+- Summary: Palace Skateboards x Oakley Winter 2026 camo snow puffer and ski capsule setup across 38 Palace regions with keyword monitoring, guest checkout and Dover Street Market Fast backup.
+
+### AJ4 Pink Thunder (HV0823-001, €220) & CPFM x Nike Flea 1 (IU5238-700, Dec 31, €180) / AJ4 Pink Thunder (HV0823-001, 220 €) & CPFM Flea 1 (IU5238-700, 31 déc., 180 €)
+- EN URL: https://yvoraio.com/blog/air-jordan-4-pink-thunder-hv0823-cpfm-flea-1-iu5238-guide/
+- FR URL: https://yvoraio.com/fr/blog/air-jordan-4-pink-thunder-hv0823-cpfm-flea-1-iu5238-sortie/
+- Summary: Year-end Nike & Jordan drop guide covering AJ4 Retro Pink Thunder (HV0823-001) and CPFM x Nike Flea 1 Barley Green (IU5238-700) on SNKRS, EQL and EU tier-zero boutiques.
+
+### 2025-26 Topps Bundesliga (Dec 31), 2026 Panini Prizm Football (Dec 30) & Sonic (Jan 13) / 2025-26 Topps Bundesliga (31 déc.), Panini Prizm Football (30 déc.) & Sonic (13 janv.)
+- EN URL: https://yvoraio.com/blog/topps-bundesliga-2026-panini-prizm-football-sonic-drops/
+- FR URL: https://yvoraio.com/fr/blog/topps-bundesliga-2026-panini-prizm-football-sonic-sorties/
+- Summary: Confirmed Checklist Insider trading card schedule across Topps Europe (DE/FR/UK IMAP passwordless login) and 19 regional Panini storefronts with 3-D Secure.
+
+### Supreme x Dyson V12 Detect (FW26 Week 18, $798): Restock & Bot Guide / Supreme x Dyson V12 Detect (FW26 Week 18, 798 $) : Restock & Bot
+- EN URL: https://yvoraio.com/blog/supreme-dyson-v12-detect-fw26-restock-monitor-guide/
+- FR URL: https://yvoraio.com/fr/blog/supreme-dyson-v12-detect-fw26-restock-monitor-guide/
+- Summary: Post-Dec 17 FW26 Week 18 restock watch for Supreme x Dyson V12 Detect ($798) + rumored 2027 Supreme x Gucci collabs using Supreme EU monitor, WFM & 3DS.
+
+### Nike Kobe AF1 Low Protro Lenticular Snakeskin (IV4920-001, Dec 30 EU) / Nike Kobe AF1 Low Protro Lenticular Snakeskin (IV4920-001, 30 déc. EU)
+- EN URL: https://yvoraio.com/blog/nike-kobe-af1-low-protro-lenticular-snakeskin-iv4920-001/
+- FR URL: https://yvoraio.com/fr/blog/nike-kobe-af1-low-protro-lenticular-snakeskin-iv4920-001/
+- Summary: Dec 30, 2026 SNKRS EU launch for Kobe AF1 Low Protro Lenticular Snakeskin (IV4920-001 €150 / GS IW2226-001 €104.99) across SNKRS, EQL, Courir & Foot Locker.
+
+### Nike Kobe 10 Flyknit Elite Protro Year of the Goat (IU7420-100, Feb 25, 2027) / Nike Kobe 10 Protro Year of the Goat (IU7420-100, 25 fév. 2027)
+- EN URL: https://yvoraio.com/blog/nike-kobe-10-protro-year-of-the-goat-iu7420-100-guide/
+- FR URL: https://yvoraio.com/fr/blog/nike-kobe-10-protro-year-of-the-goat-iu7420-100-guide/
+- Summary: Jan 9 China & Feb 25, 2027 Global SNKRS launch for Kobe 10 Flyknit Elite Protro Year of the Goat (IU7420-100, €230/$230) across SNKRS, EQL, BSTN, SNS, Solebox & Asphaltgold.
+
+### Air Jordan January 2027 Wave: AJ4 Spotlight, PSG AJ5 & AJ4 Musik / Air Jordan Janvier 2027 : AJ4 Spotlight, PSG AJ5 & AJ4 Musik
+- EN URL: https://yvoraio.com/blog/air-jordan-january-2027-aj4-spotlight-psg-aj5-musik-guide/
+- FR URL: https://yvoraio.com/fr/blog/air-jordan-janvier-2027-aj4-spotlight-psg-aj5-musik-guide/
+- Summary: Jan 15 AJ4 Spotlight (HV0823-002, €209.99), Jan 16 PSG x AJ5 Off-White (JU4907-100, €214.99) & Jan 30 AJ4 Musik (JA8136-200, €230) across SNKRS, Courir, Foot Locker, BSTN, Asphaltgold & EQL.
+
+### Corteiz x Nike Shox R419 Black Widow (IQ9951-002): Dec 25 Date, Price & Bot / Corteiz x Nike Shox R419 Black Widow (IQ9951-002) : Date 25 déc., Prix & Bot
+- EN URL: https://yvoraio.com/blog/corteiz-nike-shox-r419-iq9951-002-release-date-guide/
+- FR URL: https://yvoraio.com/fr/blog/corteiz-nike-shox-r419-iq9951-002-sortie-prix-guide/
+- Summary: Dec 25, 2026 Corteiz x Nike Shox R419 Black Widow (IQ9951-002, €180-€189.99 / £175-£180) + Silver Surfer (IQ9951-001) restock watch across Corteiz Fast preset, SNKRS, EQL & DSM.
+
+### Air Jordan 4 Bin 23 (JA3588-200) & AJ1 High OG Antique Silver (Dec 26, 2026) / Air Jordan 4 Bin 23 (JA3588-200) & AJ1 Antique Silver (26 déc. 2026)
+- EN URL: https://yvoraio.com/blog/air-jordan-4-bin-23-aj1-antique-silver-dec-26-2026-guide/
+- FR URL: https://yvoraio.com/fr/blog/air-jordan-4-bin-23-aj1-antique-silver-26-decembre-2026/
+- Summary: Boxing Day Dec 26, 2026 double drop: AJ4 Retro Bin 23 (JA3588-200, €355, 2,300 numbered pairs) & AJ1 High OG WMNS Antique Silver (IX6373-005, €180) on SNKRS, Courir & EU tier-zero boutiques.
+
+### JJJJound x New Balance 990v3 (U9904D8, Dec 22) & 991v1 Lost Proto (M9915ZP) / JJJJound x New Balance 990v3 (U9904D8, 22 déc.) & 991v1 Lost Proto (M9915ZP)
+- EN URL: https://yvoraio.com/blog/jjjjound-new-balance-990v3-u9904d8-991v1-lost-proto-guide/
+- FR URL: https://yvoraio.com/fr/blog/jjjjound-new-balance-990v3-u9904d8-991v1-lost-proto-guide/
+- Summary: Dec 22, 2026 global drop for JJJJound x NB 990v3 Beige Suede ($220) + post-Dec 15 restock tracking on NB 991v1 Lost Proto (¥86,900) via New Balance monitor & Kith/Asphaltgold/SNS/Slam Jam/Courir.
+
+### PS5 DualSense Prism Collection (Feb 4, 2027) & 007 First Light Restocks / Manettes PS5 DualSense Prism Collection (4 fév. 2027) & Restocks 007 First Light
+- EN URL: https://yvoraio.com/blog/ps5-dualsense-prism-collection-2027-007-first-light-guide/
+- FR URL: https://yvoraio.com/fr/blog/manette-ps5-dualsense-prism-collection-2027-007-first-light/
+- Summary: Feb 4, 2027 transparent DualSense Prism Collection (Graphite Grey, Flare Orange, Emerald Green, €84.99) + holiday restocks on DualSense 007 First Light across PS Direct, Amazon & EU chains.
+
+### Nike Air Foamposite Pro Dr. Doom (HF0794-003) & NOCTA Air Max BW (Spring 2027) / Nike Air Foamposite Pro Dr. Doom (HF0794-003) & NOCTA Air Max BW (2027)
+- EN URL: https://yvoraio.com/blog/nike-foamposite-pro-dr-doom-nocta-air-max-bw-guide/
+- FR URL: https://yvoraio.com/fr/blog/nike-foamposite-pro-dr-doom-nocta-air-max-bw-guide/
+- Summary: Post-Dec 18 restock waves for Foamposite Pro Dr. Doom ($240) + Spring 2027 preview for NOCTA x Nike Air Max BW Black (IW7854-001, $150/€150) using NOCTA Fast preset, SNKRS, Courir & SNS.
+
+### Street Souk AF1 Slime Green (IO4366-300, Dec 21) & Kobe 6 Coals (Dec 25) / Street Souk AF1 Slime Green (IO4366-300, 21 déc.) & Kobe 6 Coals (25 déc.)
+- EN URL: https://yvoraio.com/blog/street-souk-af1-slime-green-kobe-6-coals-dec-2026-guide/
+- FR URL: https://yvoraio.com/fr/blog/street-souk-af1-slime-green-kobe-6-coals-decembre-2026/
+- Summary: Dec 21 global SNKRS drop for Street Souk AF1 (€149.99/$130), Dec 25 Vapor Edge Kobe 6 Coals cleat (FQ7645-001, $210) & Kobe AF1 GS (IW2226-001) across SNKRS, Kith, Union LA, A Ma Maniére & Courir.
+
+### Sideshow Collectibles x Rockstar Games GTA VI Official RSVP Drop Guide / Sideshow Collectibles x Rockstar Games GTA VI : Guide RSVP Officiel
+- EN URL: https://yvoraio.com/blog/sideshow-rockstar-gta-vi-official-rsvp-drop-guide/
+- FR URL: https://yvoraio.com/fr/blog/sideshow-rockstar-gta-vi-rsvp-officiel-guide-sortie/
+- Summary: Official Rockstar Games x Sideshow Collectibles Grand Theft Auto VI Invite-Only RSVP (SKU 1005262) setup guide with YvorAIO native account generator, automatic IMAP verification, session reuse & Raffle tasks.
+
+### Gymshark Subject 6 & Onyx Restock: David Laid Dates & Alerts / Gymshark Subject 6 & Onyx Restock : Dates David Laid & Alertes
+- EN URL: https://yvoraio.com/blog/gymshark-david-laid-subject-6-onyx-drop-restock-guide/
+- FR URL: https://yvoraio.com/fr/blog/gymshark-david-laid-subject-6-onyx-drop-restock-guide/
+- Summary: Gymshark Subject 6 (€52), David Laid Cargo Pants (€110), Storm & Onyx regional restock tracker across 14 storefronts with YvorAIO per-size alerts & Guest/Account checkout.
+
+### PS5 DualSense Limited Edition Gran Turismo (€84.99) Drop Guide / Manette PS5 DualSense Édition Limitée Gran Turismo (84,99 €) : Guide
+- EN URL: https://yvoraio.com/blog/dualsense-gran-turismo-limited-edition-ps5-drop-guide/
+- FR URL: https://yvoraio.com/fr/blog/dualsense-edition-limitee-gran-turismo-ps5-precommande/
+- Summary: Dec 19, 2026 08:00 CET limited PS5 controller drop across PlayStation Direct (Save Card/Fast/Hot), Amazon EU, Auchan direct stock, Fnac & Micromania.
+
+### Hot Wheels Transformers Bumblebee (JJY49) & Dec 21 Mattel Creations Wave / Hot Wheels Transformers Bumblebee (JJY49) & Vague Mattel du 21 déc.
+- EN URL: https://yvoraio.com/blog/hot-wheels-transformers-bumblebee-jjy49-mattel-creations/
+- FR URL: https://yvoraio.com/fr/blog/hot-wheels-transformers-bumblebee-jjy49-mattel-creations/
+- Summary: Dec 21, 2026 Mattel Creations SKUs JJY49 (€52), Brick Shop Aston Martin GT3 JLF51 (€60), Disney Evil Queen JLT56 (€45) + YvorAIO Preload/3DS setup.
+
+### 2026 Panini Flawless FIFA World Cup & Prizm Marvel/Disney Wave / 2026 Panini Flawless FIFA World Cup & Prizm Marvel/Disney : Calendrier
+- EN URL: https://yvoraio.com/blog/panini-flawless-fifa-world-cup-prizm-marvel-2026-drops/
+- FR URL: https://yvoraio.com/fr/blog/panini-flawless-fifa-world-cup-prizm-marvel-2026-sorties/
+- Summary: Dec 15 Prizm Disney, Dec 21 Prizm Marvel Villains, Dec 24/31 Flawless FIFA World Cup & Dec 30 Prizm Football across 19 native Panini EU stores.
+
+### 2026 Topps Star Wars Chrome Galaxy, Masterwork & Bundesliga Drops / 2026 Topps Star Wars Chrome Galaxy, Masterwork & Bundesliga : Dates
+- EN URL: https://yvoraio.com/blog/topps-star-wars-chrome-galaxy-masterwork-2026-drops/
+- FR URL: https://yvoraio.com/fr/blog/topps-star-wars-chrome-galaxy-masterwork-2026-sorties/
+- Summary: Dec 24 Star Wars Chrome Galaxy, Dec 30 Masterwork, Dec 31 True Football Bundesliga & Jan 6-7 Topps WBC/Collectors Kit with native Topps Preload.
+
+### Lil Yachty x Nike Air Force 1 Mid (IW9834-600) SNKRS EU Guide / Lil Yachty x Nike Air Force 1 Mid (IW9834-600) : Guide SNKRS FR
+- EN URL: https://yvoraio.com/blog/lil-yachty-nike-air-force-1-mid-iw9834-600-snkrs-drop/
+- FR URL: https://yvoraio.com/fr/blog/lil-yachty-nike-air-force-1-mid-iw9834-600-sortie-snkrs/
+- Summary: Dec 16, 2026 09:00 CET SNKRS EU launch (€139.99) + matching Nike Tech x Yachty Zip Jacket (IV4375-455, €199.99) & split account pool setup.
+
+### Tekken x Nike Air Max 1 Low Poly (IW1290-001) & Social Status AJ1 Sashiko / Tekken x Nike Air Max 1 Low Poly (IW1290-001) & Social Status AJ1 Sashiko
+- EN URL: https://yvoraio.com/blog/tekken-nike-air-max-1-low-poly-iw1290-001-snkrs-drop/
+- FR URL: https://yvoraio.com/fr/blog/tekken-nike-air-max-1-low-poly-iw1290-001-sortie-snkrs/
+- Summary: Dec 18, 2026 10:00 CET SNKRS wave: Tekken AM1 Low Poly (€160), King capsule (IZ9267-461/IZ9972-010), Social Status AJ1 Sashiko (IU4982-600) & Dec 19 AJ4 Pink Thunder.
+
+### 2027 2-Euro & Collector Coins: Monnaie de Paris, IPZS & e-monetas / Pièces 2 Euros & Collector 2027 : Monnaie de Paris, IPZS & e-monetas
+- EN URL: https://yvoraio.com/blog/monnaie-de-paris-ipzs-emonetas-2-euro-coins-2027-guide/
+- FR URL: https://yvoraio.com/fr/blog/monnaie-de-paris-ipzs-emonetas-pieces-2-euros-2027/
+- Summary: 2027 European numismatic programs & native YvorAIO automation across Monnaie de Paris (FR), IPZS Zecca Italiana (IT) and e-monetas (LV).
+
+### Nike Kobe 6 Protro Black & Venom Green (IO6261-001) SNKRS Guide / Nike Kobe 6 Protro Black & Venom Green (IO6261-001) : Guide SNKRS
+- EN URL: https://yvoraio.com/blog/kobe-6-protro-black-venom-green-io6261-001-snkrs-drop/
+- FR URL: https://yvoraio.com/fr/blog/kobe-6-protro-black-venom-green-io6261-001-sortie-snkrs/
+- Summary: Christmas Day Dec 25, 2026 09:00 CET SNKRS EU LEO drop (€189.99, SKU IO6261-001) + YvorAIO SNKRS Flow/Raffle/Session setup & EU boutique backups.
+
+### 2026 Panini GTA VI Hobby Box: $299.95 Price, Specs & Restocks / Panini GTA 6 (VI) Hobby Box : Prix 299 $, Précommande & EU
+- EN URL: https://yvoraio.com/blog/panini-gta-vi-sports-trading-cards-2026-drop-guide/
+- FR URL: https://yvoraio.com/fr/blog/panini-gta-vi-sports-cartes-2026-sortie-guide/
+- Summary: Dec 18, 2026 Panini GTA VI Sports Hobby Box ($274.95-$299.99, 4 packs x 4 cards, 70-card Leonida set, /199 to 1/1 Gold parallels) + YvorAIO 19-store Panini EU guest checkout & 3-D Secure.
+
+### 2026 Topps Chrome Marvel Studios: $339.99 Price & Dec 23 Drop / 2026 Topps Chrome Marvel Studios : Prix 339,99 $ & 23 Déc.
+- EN URL: https://yvoraio.com/blog/topps-chrome-marvel-studios-2026-release-date-price-guide/
+- FR URL: https://yvoraio.com/fr/blog/topps-chrome-marvel-studios-2026-sortie-prix-guide/
+- Summary: Dec 23, 2026 release ($339.99 Hobby Box, 10 packs x 8 cards, Doom Packs, 1-of-1 Actor Notes Dual Autographs AN-CB handwritten between Chris Evans & Josh Brolin) & YvorAIO Topps Preload/Normal + 3DS setup.
+
+### 2026 Topps Composite Formula 1 Racing Release Date & Price Guide / 2026 Topps Composite Formule 1 : Date, Prix & Guide Boîtes
+- EN URL: https://yvoraio.com/blog/topps-composite-formula-1-2026-release-date-guide/
+- FR URL: https://yvoraio.com/fr/blog/topps-composite-formule-1-2026-sortie-guide/
+- Summary: Dec 29, 2026 multi-brand F1 drop ($169.99 Hobby Box, 96 cards, 36 Chrome, 4 numbered parallels, Value/Blaster 40 cards) & YvorAIO Topps EU setup.
+
+### Nintendo Switch 2 Limited Edition The Duskbloods Pre-Order Guide / Switch 2 Édition Limitée The Duskbloods (489,99 €) : Préco & Restock
+- EN URL: https://yvoraio.com/blog/switch-2-the-duskbloods-limited-edition-preorder-guide/
+- FR URL: https://yvoraio.com/fr/blog/switch-2-edition-limitee-the-duskbloods-precommande-fnac/
+- Summary: March 18, 2027 console bundle (€489.99) & Collector’s Edition (€189.99) pre-order wave tracking across Fnac, Nintendo Store, Micromania, E.Leclerc & Amazon.
+
+### One Piece Card Game 2027 (EB-06, OP-19, PEB-01) Release Guide / One Piece Card Game 2027 (EB-06, OP-19, PEB-01) : Dates & Bot
+- EN URL: https://yvoraio.com/blog/one-piece-card-game-2027-eb06-op19-peb01-release-guide/
+- FR URL: https://yvoraio.com/fr/blog/one-piece-card-game-2027-eb06-op19-peb01-sorties-guide/
+- Summary: Official Bandai dates: ST-37/38 (Dec 18), EB-06 East Blue (Jan 29, 2027), OP-19 (Mar 5) & PEB-01 (Apr 23) + Cultura, Philibert, Fnac & Micromania monitors.
+
+### Kyle Wilson Nike SB Air Max 95 (HF7545-003) & Dec 15-19 SNKRS EU Wave / Kyle Wilson Nike SB Air Max 95 (HF7545-003) & Semaine SNKRS 15-19 déc.
+- EN URL: https://yvoraio.com/blog/kyle-wilson-sb-air-max-95-hf7545-003-snkrs-europe-wave/
+- FR URL: https://yvoraio.com/fr/blog/kyle-wilson-sb-air-max-95-hf7545-003-sorties-snkrs-decembre/
+- Summary: Five consecutive SNKRS Europe LEO drops (IW2226-001, IW9834-600, IV5571-001, IW1290-001, HF7545-003, HV0823-001) + New Balance UK/USA monitor workflow.
+
+### LEGO Marvel 67021 Doctor Doom Collectors’ Edition (2027) Watch Guide / LEGO Marvel 67021 Doctor Doom Collectors’ Edition (2027) : Prix & Suivi
+- EN URL: https://yvoraio.com/blog/lego-marvel-67021-doctor-doom-collectors-edition-2027-guide/
+- FR URL: https://yvoraio.com/fr/blog/lego-marvel-67021-doctor-doom-collectors-edition-2027-guide/
+- Summary: March 1, 2027 release (1,421 pieces, €149.99) + automated French retail price-capped restock monitoring on Fnac, Amazon, Cultura, Cdiscount & Auchan.
+
+### Auchan France Bot: Direct-Stock Monitor, Generator & Checkout / Bot Auchan France : Monitor Stock Direct, Générateur & Checkout
+- EN URL: https://yvoraio.com/blog/auchan-france-restock-monitor-checkout-bot-guide/
+- FR URL: https://yvoraio.com/fr/blog/bot-auchan-france-monitor-generateur-checkout/
+- Summary: Native www.auchan.fr module: direct online stock monitor (no marketplace noise), IMAP account generator with saved cookies, Relay Point checkout & 3-D Secure.
+
+### PS5 Pro & Switch 2 Holiday Restocks (France & Germany) / Restocks PS5 Pro & Switch 2 Noël (France & Allemagne)
+- EN URL: https://yvoraio.com/blog/holiday-console-restocks-france-germany-december-2026/
+- FR URL: https://yvoraio.com/fr/blog/restocks-consoles-noel-france-allemagne-decembre-2026/
+- Summary: December 2026 cross-border FR & DE console watchlist across PlayStation Direct (Hot/Save Card), MediaMarkt (7 countries), Fnac, Boulanger, Darty, Auchan & Amazon EU.
+
+### Pokémon ME07 Poings Fluides & Pokémon Day 2027 Pre-Order Guide / Pokémon ME07 Poings Fluides & Pokémon Day 2027 : Guide Précommandes
+- EN URL: https://yvoraio.com/blog/pokemon-me07-poings-fluides-pokemon-day-2027-preorder/
+- FR URL: https://yvoraio.com/fr/blog/pokemon-me07-poings-fluides-pokemon-day-2027-precommande/
+- Summary: Early 2027 EU Pokémon TCG dates (Jan 23 prereleases, Jan 29 Pokémon Day 2027 & Mini Tins, Feb 6 ME07 ETBs/displays) and French retail pre-order monitor setup.
+
+### Stade de France Ticket Monitor & Queue Bot Guide / Guide Monitor & File d’attente Stade de France
+- EN URL: https://yvoraio.com/blog/stade-de-france-tickets-monitor-queue-guide/
+- FR URL: https://yvoraio.com/fr/blog/stade-de-france-billetterie-monitor-file-guide/
+- Summary: Real-time Stade de France ticket monitoring, editorial link resolution, Queue waiting room mode and seat reservation on billets.stadefrance.com.
+
+### Panini Drops & Restock Bot Guide (19 Stores) / Guide Drops & Restock Panini (19 Boutiques)
+- EN URL: https://yvoraio.com/blog/panini-europe-drops-restock-bot-guide/
+- FR URL: https://yvoraio.com/fr/blog/panini-france-europe-drops-restock-guide/
+- Summary: Automated guest checkout, bundle support, real-time restock monitoring and 3-D Secure across 19 official regional Panini stores.
+
+### Hot Wheels RLC Ferrari 312 P (JPM48) Recap & Restocks / Hot Wheels RLC Ferrari 312 P (JPM48) : Bilan & Restocks
+- EN URL: https://yvoraio.com/blog/hot-wheels-rlc-ferrari-312-p-drop-mattel-creations/
+- FR URL: https://yvoraio.com/fr/blog/hot-wheels-rlc-ferrari-312-p-sortie-mattel-creations/
+- Summary: Released Dec 8, 2026 on Mattel Creations (SKU JPM48, $28 USD / ~€30 EU), casting specs & YvorAIO Normal/Preload + 3DS setup for upcoming RLC drops.
+
+### MoonSwatch Silver Snowflake SSX01B701: €400 Price & Specs / MoonSwatch Silver Snowflake SSX01B701 : Prix 400 € & Fiche
+- EN URL: https://yvoraio.com/blog/moonswatch-mission-to-earthphase-silver-snowflake-swatch/
+- FR URL: https://yvoraio.com/fr/blog/moonswatch-mission-to-earthphase-silver-snowflake-neige/
+- Summary: Swatch x OMEGA SSX01B701 (€400/$450/£350) 42mm Bioceramic specs, unique laser snowflake and in-store Swatch boutique rule through March 20, 2027.
+
+### Upcoming Drops & Release Calendar (Europe) / Calendrier des Prochaines Sorties & Drops
+- EN URL: https://yvoraio.com/blog/upcoming-drops-release-calendar/
+- FR URL: https://yvoraio.com/fr/blog/calendrier-prochaines-sorties-drops/
+- Summary: Curated weekly drops across Pokémon TCG, consoles, collectibles, sneakers & ticketing synced to Windows, macOS, iOS, Android and .ics Calendar.
+
+### Pokémon TCG France Drops & Restock Watchlist / Sorties Pokémon TCG France · Calendrier & Restocks
+- EN URL: https://yvoraio.com/blog/pokemon-tcg-france-drops-restock-watchlist/
+- FR URL: https://yvoraio.com/fr/blog/sorties-pokemon-tcg-france-restocks-calendrier/
+- Summary: Micromania, Fnac, Cultura (delivery + Click & Collect), E.Leclerc, Amazon FR/DE/JP, King Jouet, JoueClub & Philibert watchlist.
+
+### Amazon Invite Drops Across 22 Regions (Strategy) / Invitations Amazon Multi-Comptes (22 Régions)
+- EN URL: https://yvoraio.com/blog/amazon-invite-drops-multiple-accounts-2026/
+- FR URL: https://yvoraio.com/fr/blog/invitations-amazon-plusieurs-comptes-methode/
+- Summary: Cross-border EU Amazon FR/DE/IT/ES/GB strategy using Add 2FA, Save Details, Farming, Raffle & Check Win.
+
+### PS5 Pro, Switch 2 & Rockstar Collector Watchlist / Sorties PS5 Pro, Switch 2 & Rockstar Collector
+- EN URL: https://yvoraio.com/blog/console-gaming-collector-drops-europe/
+- FR URL: https://yvoraio.com/fr/blog/sorties-consoles-editions-collectors-europe/
+- Summary: PlayStation Direct (Normal/Fast/Hot/Save Card), Rockstar Games (7 regions), Auchan, Boulanger, Darty, Fnac, Cdiscount, MediaMarkt & Nintendo Store.
+
+### European Sneaker & Supreme EU Weekly Drop Guide / Calendrier Drops Sneakers & Supreme EU
+- EN URL: https://yvoraio.com/blog/european-sneaker-drops-weekly-calendar/
+- FR URL: https://yvoraio.com/fr/blog/calendrier-drops-sneakers-europe-semaine/
+- Summary: Weekly EU sneaker drop rhythm: EQL raffles, Thursday Supreme EU (5 modes), SNKRS, Zalando Lounge & 15 EU boutiques.
+
+### Never Miss a Drop Away From PC (iOS, Android & 3DS) / Ne Plus Rater un Drop loin du PC (iOS, Android & 3DS)
+- EN URL: https://yvoraio.com/blog/mobile-drop-alerts-3ds-iphone-workflow/
+- FR URL: https://yvoraio.com/fr/blog/ne-plus-rater-drop-alertes-iphone-3ds/
+- Summary: Full mobile drop workflow: .ics drop calendar feed, official iOS (App Store) & Android (Google Play) companion apps, 3DS alerts (Live Activities / FCM push), QuickTask & Wise 3DS Solver.
+
+## Deep-Dive Bilingual Guides (30 Playbooks)
+
+### How to Enter Amazon Raffles with Multiple Accounts / Comment participer avec plusieurs comptes Amazon
+- EN URL: https://yvoraio.com/guides/amazon-multi-account-raffles/
+- FR URL: https://yvoraio.com/fr/guides/participer-plusieurs-comptes-amazon/
+- Summary: 22 Amazon regions, 9 modes (Normal, Fast, Raffle, Check Win, Save Details, Add 2FA, Farming, Free item, Order Fetcher), 6-country account generator & IMAP OTP.
+
+### Micromania, Fnac & Cultura Pokémon Restock Bot / Bot Micromania, Fnac & Cultura Pokémon
+- EN URL: https://yvoraio.com/guides/french-pokemon-tcg-restock-bot/
+- FR URL: https://yvoraio.com/fr/guides/bot-restock-pokemon-fnac-micromania-cultura/
+- Summary: French Pokémon TCG monitors, Normal/Fast checkout, Cultura Click & Collect, E.Leclerc, King Jouet, JoueClub & Philibert.
+
+### Rockstar Games Store Bot & Restock Monitor / Bot Rockstar Games Collector & Monitor
+- EN URL: https://yvoraio.com/guides/rockstar-games-store-bot/
+- FR URL: https://yvoraio.com/fr/guides/bot-rockstar-games-collector/
+- Summary: 7 regions (DE, ES, FR, GB, IT, PL, US), Gender & Size/Platform targeting, Wait-For-Monitor & 3DS.
+
+### PS5 Pro & Switch 2 Console Restock Bot (Europe) / Bot PlayStation Direct, Boulanger & Darty Consoles
+- EN URL: https://yvoraio.com/guides/console-restock-bot-europe/
+- FR URL: https://yvoraio.com/fr/guides/bot-restock-console-ps5-switch-2/
+- Summary: PlayStation Direct (Normal/Fast/Hot/Save Card), Auchan, Boulanger, Darty, Fnac, Cdiscount, MediaMarkt & Nintendo Store.
+
+### Best European Retail AIO Bot (2026 Buyer’s Guide) / Meilleur Bot AIO France & Europe (Guide 2026)
+- EN URL: https://yvoraio.com/guides/best-aio-bot-europe/
+- FR URL: https://yvoraio.com/fr/guides/meilleur-bot-aio-europe-france/
+- Summary: 6-point technical checklist for European AIO bots: 119 retailers, 103 monitors, 57 generators, 3DS, iOS & Android companion apps & €34.99/mo with €0 setup.
+
+### Automated 3-D Secure & Mobile Bot Control (iOS & Android) / Gérer le 3-D Secure sur Bot AIO & Contrôle Mobile (iOS & Android)
+- EN URL: https://yvoraio.com/guides/3ds-verification-ios-companion/
+- FR URL: https://yvoraio.com/fr/guides/gerer-3d-secure-bot-iphone/
+- Summary: 75 verified 3DS modules, Wise automated 3DS Solver, instant iOS (Time-Sensitive + Live Activities) & Android (priority FCM push) alerts & remote task control.
+
+### Account Generator & Automatic IMAP OTP Guide / Générateur de Comptes & OTP IMAP Automatique
+- EN URL: https://yvoraio.com/guides/account-generator-imap-otp/
+- FR URL: https://yvoraio.com/fr/guides/generateur-comptes-imap-otp/
+- Summary: 57 account generators, 3-pane Mail Inbox, Gmail/iCloud Hide My Email/GMX generator/YvorAIO Mail IMAP OTP & 4 SMS providers.
+
+### SNKRS, EQL, Zalando & Supreme EU Sneaker Bot / Bot Sneakers Europe (SNKRS, EQL, Zalando, Supreme)
+- EN URL: https://yvoraio.com/guides/sneaker-raffle-bot-europe/
+- FR URL: https://yvoraio.com/fr/guides/bot-sneakers-raffle-snkrs-eql-zalando/
+- Summary: SNKRS (4 modes), EQL (Raffle/Exit Raffle), Zalando (6 modes), Supreme EU (5 modes), JD Sports, Foot Locker, BSTN, Snipes & Solebox.
+
+### Shopify Auto-Checkout Bot & Custom Store Monitor / Bot Shopify & Monitor de Restock Custom
+- EN URL: https://yvoraio.com/guides/shopify-bot-restock-monitor/
+- FR URL: https://yvoraio.com/fr/guides/bot-shopify-monitor-restock/
+- Summary: Unlimited Classic & Hydrogen custom Shopify stores, 3 presets, global Shop Pay & Wait-For-Monitor.
+
+### Ticketmaster, PSG & Fnac Spectacles Ticket Monitor / Monitor Billetterie Ticketmaster, PSG & Roland-Garros
+- EN URL: https://yvoraio.com/guides/ticketing-monitor-ticketmaster-psg/
+- FR URL: https://yvoraio.com/fr/guides/monitor-billetterie-ticketmaster-psg-fnac/
+- Summary: Ticketmaster (Normal/Resale), PSG Billetterie (sections & price), Fnac Spectacles, Roland-Garros, FFF, Dice.fm & NBA.
+
+### Proxies & Captcha Setup for European Retail Bots (2026) / Proxies & Captcha pour Bot Retail Europe (2026)
+- EN URL: https://yvoraio.com/guides/proxies-captcha-setup-retail-bots-europe/
+- FR URL: https://yvoraio.com/fr/guides/guide-proxies-captcha-bot-retail-europe/
+- Summary: ISP vs rotating residential proxies, FR/DE geo-matching, Capsolver & 2Captcha setup across 103 monitors and 57 account generators (32 with IMAP OTP).
+
+### YvorAIO vs ValorAIO, HiddenAIO & Cybersole (Europe 2026) / Comparatif YvorAIO vs ValorAIO, HiddenAIO & Cybersole (2026)
+- EN URL: https://yvoraio.com/guides/yvoraio-vs-valoraio-hiddenaio-cybersole-europe/
+- FR URL: https://yvoraio.com/fr/guides/comparatif-yvoraio-valoraio-hiddenaio-cybersole/
+- Summary: Evidence-based Dec 2026 comparison of pricing, setup fees, France/EU retail coverage, 3-D Secure, macOS/Windows and iOS & Android companion apps.
+
+### EQL Raffle Bot & Auto-Entry Guide (Run Fair 2026) / Bot Raffle EQL (Run Fair) : Guide Complet 2026
+- EN URL: https://yvoraio.com/guides/eql-raffle-bot-guide/
+- FR URL: https://yvoraio.com/fr/guides/guide-bot-raffle-eql/
+- Summary: Raffle & Exit Raffle modes on EQL partner launches, automatic IMAP OTP login, E.164 phone hygiene & sticky residential proxy isolation.
+
+### Topps, Panini & Premium Bandai Bot (Europe 2026) / Bot Topps, Panini (19 Boutiques) & Bandai Europe
+- EN URL: https://yvoraio.com/guides/topps-panini-bandai-bot-europe/
+- FR URL: https://yvoraio.com/fr/guides/bot-topps-panini-bandai-europe/
+- Summary: Topps France keyword monitor & Preload, Panini 19 regional stores guest checkout, Premium Bandai (currently in Maintenance) & Mattel Creations RLC.
+
+### Smyths Toys, Dreamland, Veepee & BestSecret Bot (FR/BE) / Bot Smyths Toys, Dreamland, Veepee & BestSecret
+- EN URL: https://yvoraio.com/guides/french-toy-private-sale-bot-europe/
+- FR URL: https://yvoraio.com/fr/guides/bot-jouets-ventes-privees-smyths-veepee/
+- Summary: Smyths Toys FR & Dreamland BE account generators/raffles, Maison de la Presse pickup, and 7:00 AM Reserve cart-locking on Veepee, BestSecret & Showroomprivé.
+
+### Wise 3-D Secure Auto-Solver & European PSD2 Guide / Auto-Solver 3-D Secure Wise & Guide PSD2 Europe
+- EN URL: https://yvoraio.com/guides/wise-3ds-auto-solver-europe/
+- FR URL: https://yvoraio.com/fr/guides/auto-solver-3d-secure-wise-europe/
+- Summary: Automate European PSD2 3DS challenges using YvorAIO native Wise 3DS Auto-Solver and instant iOS & Android companion push alerts across 75 verified modules.
+
+### Panini 19 European Stores Guest Checkout Bot / Bot Panini 19 Boutiques Europe (Checkout Invité)
+- EN URL: https://yvoraio.com/guides/panini-19-european-stores-bot/
+- FR URL: https://yvoraio.com/fr/guides/bot-panini-19-boutiques-europe/
+- Summary: 100% accountless guest checkout, bundle quantity targeting, real-time restock monitor and 3-D Secure across 19 regional Panini stores.
+
+### Veepee, BestSecret & Showroomprivé 7AM Reserve Bot / Bot Ventes Privées 7h Veepee, BestSecret & Showroomprivé
+- EN URL: https://yvoraio.com/guides/veepee-bestsecret-showroomprive-private-sales-bot/
+- FR URL: https://yvoraio.com/fr/guides/bot-ventes-privees-veepee-bestsecret-showroomprive/
+- Summary: Automated Reserve mode for 7:00 AM European private sales and expired cart returns on Veepee, BestSecret and Showroomprivé.
+
+### Smart Actions Guide: Visual Drop Automation / Guide Smart Actions : Automatisation de Drops
+- EN URL: https://yvoraio.com/guides/smart-actions-automation-guide/
+- FR URL: https://yvoraio.com/fr/guides/guide-smart-actions-automatisation/
+- Summary: Visual no-code automation inside YvorAIO with 11 triggers, 19 AND/OR filter operators, Value Groups, 33 chained actions, Bind Output, JSON Import/Export and Discord webhooks.
+
+### Native macOS AIO Bot (Apple Silicon & Intel) / Bot AIO Natif macOS (Apple Silicon & Intel)
+- EN URL: https://yvoraio.com/guides/macos-apple-silicon-aio-bot-europe/
+- FR URL: https://yvoraio.com/fr/guides/bot-aio-macos-apple-silicon-m1-m4/
+- Summary: Native Rust + Tauri 2 Universal DMG for macOS 13.0+ (Apple Silicon M1-M4 arm64 & Intel x86_64) with native WKWebView Amazon Arkose harvester (zero Chromium), 119 retailers, 103 monitors, 3DS & Backup Now migration.
+
+### Checkout Bot vs Restock Trackers (PokéCop, TCGRadar) / Bot Checkout vs Trackers Restock (PokéCop, TCGRadar)
+- EN URL: https://yvoraio.com/guides/checkout-bot-vs-restock-trackers-europe/
+- FR URL: https://yvoraio.com/fr/guides/bot-checkout-vs-trackers-restock-pokecop/
+- Summary: Objective speed & TCO comparison between alert-only trackers (PokéCop, TCGRadar, PokeNotify) and YvorAIO automated Wait-For-Monitor HTTP checkout.
+
+### Gymshark Bot & Restock Monitor (14 Regions, Guest & Account) / Bot Gymshark & Monitor Restock (14 Régions, Guest & Account)
+- EN URL: https://yvoraio.com/guides/gymshark-bot-restock-monitor-guide/
+- FR URL: https://yvoraio.com/fr/guides/bot-gymshark-monitor-restock-guide/
+- Summary: Complete Gymshark automation across 14 regional storefronts (FR, EU, DE, NL, CH, DK, FI, NO, SE, UK, US, CA, AU, ROW): live per-size & SKU monitor, account generator with session reuse, Guest/Account/Normal checkout & 3-D Secure.
+
+### Sideshow Collectibles & GTA VI Invite-Only RSVP Bot Guide / Bot Sideshow Collectibles & Guide RSVP GTA VI
+- EN URL: https://yvoraio.com/guides/sideshow-gta-6-rsvp-bot-guide/
+- FR URL: https://yvoraio.com/fr/guides/guide-bot-sideshow-gta-6-rsvp/
+- Summary: Automate Worldwide Sideshow Collectibles Invite-Only RSVP drops including Rockstar Games Grand Theft Auto VI (SKU 1005262): account generator with automatic IMAP email verification, session reuse, duplicate detection & Discord webhooks.
+
+### Pop Mart Bot: Labubu Restock Monitor & Auto-Checkout (35 Countries) / Bot Pop Mart : Monitor Restock Labubu & Checkout Auto (35 Pays)
+- EN URL: https://yvoraio.com/guides/pop-mart-bot-labubu-restock-monitor-guide/
+- FR URL: https://yvoraio.com/fr/guides/bot-pop-mart-labubu-monitor-restock-guide/
+- Summary: Native Pop Mart automation across 35 EU/UK/APAC storefronts for Labubu, Skullpanda, Hirono & Crybaby: real-time monitor, IMAP OTP account generator, saved sessions, discount codes & 3-D Secure.
+
+### Secret Lair Bot: MTG Superdrop Monitor & Checkout (37 Countries) / Bot Secret Lair : Monitor Superdrop Magic & Checkout (37 Pays)
+- EN URL: https://yvoraio.com/guides/secret-lair-mtg-bot-monitor-checkout-guide/
+- FR URL: https://yvoraio.com/fr/guides/bot-secret-lair-magic-monitor-checkout-guide/
+- Summary: Magic: The Gathering Secret Lair automation across 37 EU/UK/US/CA storefronts with real-time Superdrop monitoring, Normal checkout, discount codes & 3-D Secure, paired with Philibert, Obsidia TCG & Amazon.
+
+### Streetwear Bot: Palace, Corteiz, Stüssy, Kith & Supreme (12 Modules) / Bot Streetwear : Palace, Corteiz, Stüssy, Kith & Supreme (12 Modules)
+- EN URL: https://yvoraio.com/guides/streetwear-hype-drops-bot-palace-corteiz-stussy/
+- FR URL: https://yvoraio.com/fr/guides/bot-streetwear-hype-palace-corteiz-stussy-kith/
+- Summary: 12 dedicated streetwear modules in one licence: Palace (38 regions), Corteiz, Stüssy EU, Patta, BAPE, NOCTA, Aimé Leon Dore, Trapstar, DSM, YoungLA EU, Kith (IMAP OTP gen) & Supreme EU (5 modes).
+
+### Courir Bot (5 EU Countries) & European Sneaker Boutiques Guide / Bot Courir (5 Pays EU) & Boutiques Sneakers Europe
+- EN URL: https://yvoraio.com/guides/courir-bot-european-sneaker-boutiques-guide/
+- FR URL: https://yvoraio.com/fr/guides/bot-courir-boutiques-sneakers-europe-guide/
+- Summary: Native Courir automation (FR, BE, ES, IT, NL), Pro:Direct Sport (58 regions) and 8 European tier-zero boutiques (Asphaltgold, SNS, Slam Jam, Foot District, Starcow, Naked CPH, One Block Down, Noir Foncé) with 3-D Secure.
+
+### Collectibles & Gaming Editions Bot: Mondo, LRG, Sideshow, Collectong & Blood Records / Bot Collectibles & Éditions Gaming : Mondo, LRG, Sideshow, Collectong & Blood Records
+- EN URL: https://yvoraio.com/guides/collectibles-gaming-editions-bot-mondo-lrg-sideshow-blood-records/
+- FR URL: https://yvoraio.com/fr/guides/bot-collectibles-editions-limitees-mondo-lrg-sideshow-blood-records/
+- Summary: Step-by-step collector guide covering Fast Shopify Checkout One (Credit Card & Shop Pay, discounts, 3DS) on Mondo, Limited Run Games, Collectong (Manta Lab) & Blood Records plus free Sideshow Invite-Only RSVP with IMAP account generator.
+
+### Athleisure & Luxury Streetwear Bot: Gymshark, YoungLA, Represent, Fear of God, Bodega, CNCPTS & Undefeated / Bot Athleisure & Streetwear Luxe : Gymshark, YoungLA, Represent, Fear of God, Bodega, CNCPTS & Undefeated
+- EN URL: https://yvoraio.com/guides/athleisure-luxury-streetwear-bot-gymshark-youngla-represent/
+- FR URL: https://yvoraio.com/fr/guides/bot-athleisure-streetwear-gymshark-youngla-represent-fear-of-god/
+- Summary: Complete setup guide for Gymshark (14 stores, Guest/Normal/Account, session reuse & generator) plus 6 Fast Shopify Checkout One presets (YoungLA EU, Represent, Fear of God, Bodega, Concepts & Undefeated) with Shop Pay, discounts & 3-D Secure.
+
+### January 2027 Release Calendar: Topps WBC, Pokémon ME07, One Piece EB-06 & PS5 DualSense Prism / Calendrier Sorties Janvier 2027 : Topps WBC, Pokémon ME07, One Piece EB-06 & PS5 DualSense Prism
+- EN URL: https://yvoraio.com/guides/january-2027-drops-release-calendar-pokemon-one-piece-topps/
+- FR URL: https://yvoraio.com/fr/guides/calendrier-sorties-janvier-2027-pokemon-one-piece-topps-ps5/
+- Summary: Trilingual (EN/FR/DE) Jan-Feb 2027 EU drop calendar: Topps Museum WBC (Jan 6) & Collectors Kit (Jan 7), Pokémon ME07 prereleases (Jan 23-31) & launch (Feb 6), Pokémon Day 2027 rollout & One Piece EB-06 (Jan 29), and PS5 DualSense Prism Collection (€84.99, Feb 4).
+
+## Supported Retailers (119) - Verified Capabilities
+
+### A Ma Maniére
+- EN URL: https://yvoraio.com/sites/amamaniere/
+- FR URL: https://yvoraio.com/fr/sites/amamaniere/
+- DE URL: https://yvoraio.com/de/sites/amamaniere/
+- Technical Docs URL: https://docs.yvoraio.com/sites/amamaniere/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (5): US, GB, FR, DE, CA
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on A Ma Maniére.
+
+### AFEW
+- EN URL: https://yvoraio.com/sites/afew/
+- FR URL: https://yvoraio.com/fr/sites/afew/
+- DE URL: https://yvoraio.com/de/sites/afew/
+- Technical Docs URL: https://docs.yvoraio.com/sites/afew/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Normal
+- Regions (12): FR, DE, AT, BE, NL, LU, ES, IT, PT, CH, GB, IE
+- Notes: Checkout, restock monitoring and account generation on the AFEW Store.
+
+### Aimé Leon Dore
+- EN URL: https://yvoraio.com/sites/aimeleondore/
+- FR URL: https://yvoraio.com/fr/sites/aimeleondore/
+- DE URL: https://yvoraio.com/de/sites/aimeleondore/
+- Technical Docs URL: https://docs.yvoraio.com/sites/aimeleondore/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (8): FR, DE, IT, ES, NL, BE, GB, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Aimé Leon Dore.
+
+### Amazon
+- EN URL: https://yvoraio.com/sites/amazon/
+- FR URL: https://yvoraio.com/fr/sites/amazon/
+- DE URL: https://yvoraio.com/de/sites/amazon/
+- Technical Docs URL: https://docs.yvoraio.com/sites/amazon/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, Account Generator, Raffle, Openable Session, IMAP OTP
+- Modes: Normal, Raffle, Check Win, Save Details, Farming, Session, Add 2FA, Free item, Order Fetcher
+- Regions (22): AE, AU, BE, BR, CA, CN, DE, EG, ES, FR, GB, IE, IN, IT, JP, MX, NL, PL, SA, SE, SG, US
+- Notes: Run checkout, raffle, and profile-save tasks on Amazon across 22 regions.
+
+### Asphaltgold
+- EN URL: https://yvoraio.com/sites/asphaltgold/
+- FR URL: https://yvoraio.com/fr/sites/asphaltgold/
+- DE URL: https://yvoraio.com/de/sites/asphaltgold/
+- Technical Docs URL: https://docs.yvoraio.com/sites/asphaltgold/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (10): DE, FR, AT, CH, NL, BE, IT, ES, GB, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Asphaltgold.
+
+### Auchan
+- EN URL: https://yvoraio.com/sites/auchan/
+- FR URL: https://yvoraio.com/fr/sites/auchan/
+- DE URL: https://yvoraio.com/de/sites/auchan/
+- Technical Docs URL: https://docs.yvoraio.com/sites/auchan/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure, IMAP OTP
+- Modes: Normal
+- Regions (1): FR
+- Notes: Relay-point checkout (reusing saved account sessions), direct Auchan online restock monitor, 3-D Secure and account generator with IMAP verification.
+
+### BAPE
+- EN URL: https://yvoraio.com/sites/bape/
+- FR URL: https://yvoraio.com/fr/sites/bape/
+- DE URL: https://yvoraio.com/de/sites/bape/
+- Technical Docs URL: https://docs.yvoraio.com/sites/bape/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (8): FR, DE, IT, ES, NL, BE, GB, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on BAPE.
+
+### BestSecret
+- EN URL: https://yvoraio.com/sites/bestsecret/
+- FR URL: https://yvoraio.com/fr/sites/bestsecret/
+- DE URL: https://yvoraio.com/de/sites/bestsecret/
+- Technical Docs URL: https://docs.yvoraio.com/sites/bestsecret/
+- Status: Active
+- Category: retail
+- Capabilities: Monitor, Reserve
+- Modes: Reserve
+- Regions (21): FR, DE, AT, CH, NL, BE, IT, ES, SE, PL, DK, FI, NO, IE, PT, CZ, SK, HU, RO, GR, LU
+
+### Blood Records
+- EN URL: https://yvoraio.com/sites/bloodrecords/
+- FR URL: https://yvoraio.com/fr/sites/bloodrecords/
+- DE URL: https://yvoraio.com/de/sites/bloodrecords/
+- Technical Docs URL: https://docs.yvoraio.com/sites/bloodrecords/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (4): GB, FR, DE, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Blood Records.
+
+### Bodega
+- EN URL: https://yvoraio.com/sites/bodega/
+- FR URL: https://yvoraio.com/fr/sites/bodega/
+- DE URL: https://yvoraio.com/de/sites/bodega/
+- Technical Docs URL: https://docs.yvoraio.com/sites/bodega/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (9): US, CA, GB, FR, DE, IT, ES, NL, BE
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Bodega.
+
+### Boite a Jeux
+- EN URL: https://yvoraio.com/sites/boite-a-jeux/
+- FR URL: https://yvoraio.com/fr/sites/boite-a-jeux/
+- DE URL: https://yvoraio.com/de/sites/boite-a-jeux/
+- Technical Docs URL: https://docs.yvoraio.com/sites/boiteajeux/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator
+- Modes: Standard
+- Regions (1): FR
+
+### Bol
+- EN URL: https://yvoraio.com/sites/bol/
+- FR URL: https://yvoraio.com/fr/sites/bol/
+- DE URL: https://yvoraio.com/de/sites/bol/
+- Technical Docs URL: https://docs.yvoraio.com/sites/bol/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, Account Generator, Openable Session, 3-D Secure
+- Modes: Normal, Safe
+- Regions (2): BE, NL
+- Notes: Signed-in checkout on bol.com (Netherlands and Belgium) with card and 3-D Secure, iDEAL, Bancontact and Pay Later payment links, live price and stock monitor and an account generator.
+
+### Boulanger
+- EN URL: https://yvoraio.com/sites/boulanger/
+- FR URL: https://yvoraio.com/fr/sites/boulanger/
+- DE URL: https://yvoraio.com/de/sites/boulanger/
+- Technical Docs URL: https://docs.yvoraio.com/sites/boulanger/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Normal
+- Regions (1): FR
+
+### Brack.ch
+- EN URL: https://yvoraio.com/sites/brack/
+- FR URL: https://yvoraio.com/fr/sites/brack/
+- DE URL: https://yvoraio.com/de/sites/brack/
+- Technical Docs URL: https://docs.yvoraio.com/sites/brack/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Guest
+- Regions (1): CH
+- Notes: 100% guest checkout in CHF, Swiss Post & pickup delivery options, discount codes, real-time restock monitoring and Datatrans 3-D Secure.
+
+### BSTN
+- EN URL: https://yvoraio.com/sites/bstn/
+- FR URL: https://yvoraio.com/fr/sites/bstn/
+- DE URL: https://yvoraio.com/de/sites/bstn/
+- Technical Docs URL: https://docs.yvoraio.com/sites/bstn/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, Account Generator, Raffle, IMAP OTP
+- Modes: Normal, Raffle, Details Saver, Socials Saver
+- Regions (17): FR, DE, IT, ES, NL, GB, US, CH, PL, IE, AT, BE, DK, FI, LU, PT, SE
+- Notes: Checkout, raffle entry, and account utilities on BSTN, with an account generator.
+
+### Carrefour
+- EN URL: https://yvoraio.com/sites/carrefour/
+- FR URL: https://yvoraio.com/fr/sites/carrefour/
+- DE URL: https://yvoraio.com/de/sites/carrefour/
+- Technical Docs URL: https://docs.yvoraio.com/sites/carrefour/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Normal
+- Regions (1): FR
+
+### Casio
+- EN URL: https://yvoraio.com/sites/casio/
+- FR URL: https://yvoraio.com/fr/sites/casio/
+- DE URL: https://yvoraio.com/de/sites/casio/
+- Technical Docs URL: https://docs.yvoraio.com/sites/casio/
+- Status: Active
+- Category: collectibles
+- Capabilities: Monitor, Account Generator, IMAP OTP
+- Modes: Standard
+- Regions (16): FR, DE, ES, IT, AT, NL, PT, US, JP, TW, TH, SG, MY, PH, MX, BR
+- Notes: Casio ID account generation and watch restock monitoring on casio.com.
+
+### Cdiscount
+- EN URL: https://yvoraio.com/sites/cdiscount/
+- FR URL: https://yvoraio.com/fr/sites/cdiscount/
+- DE URL: https://yvoraio.com/de/sites/cdiscount/
+- Technical Docs URL: https://docs.yvoraio.com/sites/cdiscount/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Normal
+- Regions (1): FR
+
+### Collectong
+- EN URL: https://yvoraio.com/sites/collectong/
+- FR URL: https://yvoraio.com/fr/sites/collectong/
+- DE URL: https://yvoraio.com/de/sites/collectong/
+- Technical Docs URL: https://docs.yvoraio.com/sites/collectong/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (5): HK, US, GB, FR, DE
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Collectong.
+
+### Comptoir des Ecoliers
+- EN URL: https://yvoraio.com/sites/comptoir-des-ecoliers/
+- FR URL: https://yvoraio.com/fr/sites/comptoir-des-ecoliers/
+- DE URL: https://yvoraio.com/de/sites/comptoir-des-ecoliers/
+- Technical Docs URL: https://docs.yvoraio.com/sites/cde/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Standard
+- Regions (1): FR
+- Notes: Checkout, restock monitors and account generation on Comptoir des Ecoliers.
+
+### Concepts
+- EN URL: https://yvoraio.com/sites/cncpts/
+- FR URL: https://yvoraio.com/fr/sites/cncpts/
+- DE URL: https://yvoraio.com/de/sites/cncpts/
+- Technical Docs URL: https://docs.yvoraio.com/sites/cncpts/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (9): US, CA, GB, FR, DE, IT, ES, NL, BE
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Concepts.
+
+### Corteiz
+- EN URL: https://yvoraio.com/sites/corteiz/
+- FR URL: https://yvoraio.com/fr/sites/corteiz/
+- DE URL: https://yvoraio.com/de/sites/corteiz/
+- Technical Docs URL: https://docs.yvoraio.com/sites/corteiz/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (4): GB, FR, DE, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes, password page parking and 3-D Secure on Corteiz.
+
+### Courir
+- EN URL: https://yvoraio.com/sites/courir/
+- FR URL: https://yvoraio.com/fr/sites/courir/
+- DE URL: https://yvoraio.com/de/sites/courir/
+- Technical Docs URL: https://docs.yvoraio.com/sites/courir/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Normal
+- Regions (5): FR, BE, ES, IT, NL
+- Notes: Guest checkout with dummy preload, real-time per-size monitoring, discount codes and 3-D Secure across Courir FR, BE, ES, IT and NL.
+
+### Crocs
+- EN URL: https://yvoraio.com/sites/crocs/
+- FR URL: https://yvoraio.com/fr/sites/crocs/
+- DE URL: https://yvoraio.com/de/sites/crocs/
+- Technical Docs URL: https://docs.yvoraio.com/sites/crocs/
+- Status: Active
+- Category: sneakers
+- Capabilities: Monitor
+- Modes: Standard
+- Regions (12): FR, DE, GB, NL, FI, ES, US, CA, AU, JP, KR, SG
+
+### Cultura
+- EN URL: https://yvoraio.com/sites/cultura/
+- FR URL: https://yvoraio.com/fr/sites/cultura/
+- DE URL: https://yvoraio.com/de/sites/cultura/
+- Technical Docs URL: https://docs.yvoraio.com/sites/cultura/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Normal, Click & Collect
+- Regions (1): FR
+- Notes: Account generation for Cultura France.
+
+### Darty
+- EN URL: https://yvoraio.com/sites/darty/
+- FR URL: https://yvoraio.com/fr/sites/darty/
+- DE URL: https://yvoraio.com/de/sites/darty/
+- Technical Docs URL: https://docs.yvoraio.com/sites/darty/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Normal
+- Regions (1): FR
+
+### Dice.fm
+- EN URL: https://yvoraio.com/sites/dice-fm/
+- FR URL: https://yvoraio.com/fr/sites/dice-fm/
+- DE URL: https://yvoraio.com/de/sites/dice-fm/
+- Technical Docs URL: https://docs.yvoraio.com/sites/dice/
+- Status: Active
+- Category: ticketing
+- Capabilities: Checkout, Monitor, Account Generator
+- Modes: Normal
+- Regions (19): FR, AT, AU, BE, CA, CH, DE, DK, ES, FI, GB, IE, IT, NL, NO, PL, PT, SE, US
+
+### Disney Store
+- EN URL: https://yvoraio.com/sites/disney-store/
+- FR URL: https://yvoraio.com/fr/sites/disney-store/
+- DE URL: https://yvoraio.com/de/sites/disney-store/
+- Technical Docs URL: https://docs.yvoraio.com/sites/disney/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, Account Generator, Openable Session, IMAP OTP
+- Modes: Guest
+- Regions (10): DE, ES, FR, GB, IT, NL, AT, BE, IE, PT
+- Notes: Guest checkout on the Disney Store across six regions.
+
+### Dover Street Market
+- EN URL: https://yvoraio.com/sites/dsm/
+- FR URL: https://yvoraio.com/fr/sites/dsm/
+- DE URL: https://yvoraio.com/de/sites/dsm/
+- Technical Docs URL: https://docs.yvoraio.com/sites/dsm/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (3): GB, US, FR
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Dover Street Market.
+
+### Dreamland
+- EN URL: https://yvoraio.com/sites/dreamland/
+- FR URL: https://yvoraio.com/fr/sites/dreamland/
+- DE URL: https://yvoraio.com/de/sites/dreamland/
+- Technical Docs URL: https://docs.yvoraio.com/sites/dreamland/
+- Status: Active
+- Category: tcg
+- Capabilities: Account Generator, Raffle
+- Modes: Raffle
+- Regions (2): BE, NL
+
+### e-monetas
+- EN URL: https://yvoraio.com/sites/e-monetas/
+- FR URL: https://yvoraio.com/fr/sites/e-monetas/
+- DE URL: https://yvoraio.com/de/sites/e-monetas/
+- Technical Docs URL: https://docs.yvoraio.com/sites/emonetas/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Normal
+- Regions (14): LV, FR, DE, BE, IT, ES, NL, AT, PL, PT, GB, CH, US, WW
+- Notes: Official Bank of Latvia collector coin store (www.e-monetas.lv): real-time restock monitoring and automated guest checkout in Normal mode with Home delivery (42 countries) or free Riga Pickup, multi-unit quantity clamping, and full 3-D Secure support.
+
+### E.Leclerc
+- EN URL: https://yvoraio.com/sites/e-leclerc/
+- FR URL: https://yvoraio.com/fr/sites/e-leclerc/
+- DE URL: https://yvoraio.com/de/sites/e-leclerc/
+- Technical Docs URL: https://docs.yvoraio.com/sites/leclerc/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, Account Generator, Openable Session, 3-D Secure, IMAP OTP
+- Modes: Normal
+- Regions (1): FR
+- Notes: Checkout, restock monitors, Click & Collect and account tools on the E.Leclerc marketplace.
+
+### END Clothing
+- EN URL: https://yvoraio.com/sites/end-clothing/
+- FR URL: https://yvoraio.com/fr/sites/end-clothing/
+- DE URL: https://yvoraio.com/de/sites/end-clothing/
+- Technical Docs URL: https://docs.yvoraio.com/sites/end/
+- Status: Active
+- Category: sneakers
+- Capabilities: Account Generator
+- Modes: Normal
+- Regions (38): FR, DE, GB, AT, BE, BG, CH, CY, CZ, DK, EE, ES, FI, GR, HR, HU, IE, IT, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, US, CA, AU, NZ, JP, KR, HK, SG
+
+### EQL
+- EN URL: https://yvoraio.com/sites/eql/
+- FR URL: https://yvoraio.com/fr/sites/eql/
+- DE URL: https://yvoraio.com/de/sites/eql/
+- Technical Docs URL: https://docs.yvoraio.com/sites/eql/
+- Status: Active
+- Category: sneakers
+- Capabilities: Raffle, IMAP OTP
+- Modes: Raffle, Exit Raffle
+- Regions (1): Global
+- Notes: Enter sneaker raffles/draws on EQL - the bot fetches the draw and submits your entry.
+
+### ESA Shop
+- EN URL: https://yvoraio.com/sites/esa/
+- FR URL: https://yvoraio.com/fr/sites/esa/
+- DE URL: https://yvoraio.com/de/sites/esa/
+- Technical Docs URL: https://docs.yvoraio.com/sites/esa/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (8): FR, DE, IT, ES, NL, BE, AT, GB
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on ESA Shop.
+
+### Fear of God
+- EN URL: https://yvoraio.com/sites/fearofgod/
+- FR URL: https://yvoraio.com/fr/sites/fearofgod/
+- DE URL: https://yvoraio.com/de/sites/fearofgod/
+- Technical Docs URL: https://docs.yvoraio.com/sites/fearofgod/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (9): US, CA, GB, FR, DE, IT, ES, NL, BE
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Fear of God.
+
+### Fenom
+- EN URL: https://yvoraio.com/sites/fenom/
+- FR URL: https://yvoraio.com/fr/sites/fenom/
+- DE URL: https://yvoraio.com/de/sites/fenom/
+- Technical Docs URL: https://docs.yvoraio.com/sites/fenom/
+- Status: Active
+- Category: sneakers
+- Capabilities: Account Generator, Raffle
+- Modes: Raffle
+- Regions (1): FR
+
+### FFF Boutique
+- EN URL: https://yvoraio.com/sites/fff-boutique/
+- FR URL: https://yvoraio.com/fr/sites/fff-boutique/
+- DE URL: https://yvoraio.com/de/sites/fff-boutique/
+- Technical Docs URL: https://docs.yvoraio.com/sites/fff/
+- Status: Active
+- Category: fashion
+- Capabilities: Monitor
+- Modes: Standard
+- Regions (1): FR
+- Notes: Restock monitoring for the FFF (French Football Federation) store.
+
+### Fnac
+- EN URL: https://yvoraio.com/sites/fnac/
+- FR URL: https://yvoraio.com/fr/sites/fnac/
+- DE URL: https://yvoraio.com/de/sites/fnac/
+- Technical Docs URL: https://docs.yvoraio.com/sites/fnac/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure, IMAP OTP
+- Modes: Normal, Fast
+- Regions (5): BE, CH, ES, FR, PT
+- Notes: Logged-in checkout on Fnac across five regions - residential proxies required.
+
+### Fnac Spectacles
+- EN URL: https://yvoraio.com/sites/fnac-spectacles/
+- FR URL: https://yvoraio.com/fr/sites/fnac-spectacles/
+- DE URL: https://yvoraio.com/de/sites/fnac-spectacles/
+- Technical Docs URL: https://docs.yvoraio.com/sites/fnacspectacles/
+- Status: Active
+- Category: ticketing
+- Capabilities: Account Generator, IMAP OTP
+- Modes: Standard
+- Regions (1): FR
+- Notes: Account generation for Fnac Spectacles (unified Fnac identity).
+
+### Foot District
+- EN URL: https://yvoraio.com/sites/footdistrict/
+- FR URL: https://yvoraio.com/fr/sites/footdistrict/
+- DE URL: https://yvoraio.com/de/sites/footdistrict/
+- Technical Docs URL: https://docs.yvoraio.com/sites/footdistrict/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (7): FR, ES, DE, IT, PT, GB, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Foot District.
+
+### Foot Locker
+- EN URL: https://yvoraio.com/sites/foot-locker/
+- FR URL: https://yvoraio.com/fr/sites/foot-locker/
+- DE URL: https://yvoraio.com/de/sites/foot-locker/
+- Technical Docs URL: https://docs.yvoraio.com/sites/footlocker/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor
+- Modes: Normal
+- Regions (16): FR, DE, GB, NL, BE, ES, IT, AT, PL, PT, IE, DK, SE, CZ, HU, LU
+- Notes: Guest checkout on Foot Locker France.
+
+### Footshop
+- EN URL: https://yvoraio.com/sites/footshop/
+- FR URL: https://yvoraio.com/fr/sites/footshop/
+- DE URL: https://yvoraio.com/de/sites/footshop/
+- Technical Docs URL: https://docs.yvoraio.com/sites/footshop/
+- Status: Active
+- Category: sneakers
+- Capabilities: Account Generator, Raffle, 3-D Secure, IMAP OTP
+- Modes: Raffle
+- Regions (15): FR, DE, AT, CZ, SK, PL, HU, RO, BG, NL, BE, ES, IT, DK, SE
+- Notes: Paid raffle entries on Footshop, with an account generator.
+
+### Funko
+- EN URL: https://yvoraio.com/sites/funko/
+- FR URL: https://yvoraio.com/fr/sites/funko/
+- DE URL: https://yvoraio.com/de/sites/funko/
+- Technical Docs URL: https://docs.yvoraio.com/sites/funko/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, Account Generator, IMAP OTP
+- Modes: Guest, Normal
+- Regions (35): AE, AT, BE, BG, CA, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GG, GR, HR, HU, IE, IT, LT, LU, LV, MT, MX, NL, NO, PL, PT, RO, SE, SI, SK, US
+- Notes: Guest and account checkouts, points, raffles, and session warm-ups on Funko.
+
+### Grevin Paris
+- EN URL: https://yvoraio.com/sites/grevin-paris/
+- FR URL: https://yvoraio.com/fr/sites/grevin-paris/
+- DE URL: https://yvoraio.com/de/sites/grevin-paris/
+- Technical Docs URL: https://docs.yvoraio.com/sites/grevin/
+- Status: Active
+- Category: ticketing
+- Capabilities: Checkout, Monitor, Account Generator
+- Modes: Normal
+- Regions (1): FR
+
+### Gymshark
+- EN URL: https://yvoraio.com/sites/gymshark/
+- FR URL: https://yvoraio.com/fr/sites/gymshark/
+- DE URL: https://yvoraio.com/de/sites/gymshark/
+- Technical Docs URL: https://docs.yvoraio.com/sites/gymshark/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, Account Generator, Openable Session, 3-D Secure
+- Modes: Normal, Guest, Account
+- Regions (19): AT, AU, BE, CA, CH, DE, DK, ES, FI, FR, GB, IE, IT, LU, NL, NO, PT, SE, US
+- Notes: Normal, Guest and Account checkout across 14 regional Gymshark storefronts (FR, EU, DE, NL, CH, DK, FI, NO, SE, UK, US, CA, AU, ROW) with live per-size & SKU monitor, fast account generator with reusable sessions, Open Session and 3-D Secure.
+
+### H&M
+- EN URL: https://yvoraio.com/sites/hm/
+- FR URL: https://yvoraio.com/fr/sites/hm/
+- DE URL: https://yvoraio.com/de/sites/hm/
+- Technical Docs URL: https://docs.yvoraio.com/sites/hm/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Normal
+- Regions (15): AT, BE, DE, DK, ES, FI, FR, GB, IE, IT, NL, PL, PT, SE, US
+- Notes: Guest checkout on H&M France and per-size restock monitoring on 15 H&M markets.
+
+### Intersport
+- EN URL: https://yvoraio.com/sites/intersport/
+- FR URL: https://yvoraio.com/fr/sites/intersport/
+- DE URL: https://yvoraio.com/de/sites/intersport/
+- Technical Docs URL: https://docs.yvoraio.com/sites/intersport/
+- Status: Active
+- Category: retail
+- Capabilities: Account Generator
+- Modes: Standard
+- Regions (1): FR
+- Notes: Account generation for Intersport France.
+
+### IPZS
+- EN URL: https://yvoraio.com/sites/ipzs/
+- FR URL: https://yvoraio.com/fr/sites/ipzs/
+- DE URL: https://yvoraio.com/de/sites/ipzs/
+- Technical Docs URL: https://docs.yvoraio.com/sites/ipzs/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure, IMAP OTP
+- Modes: Normal
+- Regions (12): IT, FR, BE, DE, ES, NL, AT, PT, CH, LU, GB, US
+- Notes: Official Italian State Mint (www.shop.ipzs.it): automated Credit Card checkout with 3-D Secure, account generator with IMAP confirmation and automatic 2FA setup, session reuse, Wait-for-Monitor, and real-time restock monitoring for coins and medals (URL or SKU).
+
+### JD Sports
+- EN URL: https://yvoraio.com/sites/jd-sports/
+- FR URL: https://yvoraio.com/fr/sites/jd-sports/
+- DE URL: https://yvoraio.com/de/sites/jd-sports/
+- Technical Docs URL: https://docs.yvoraio.com/sites/jdsports/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, Account Generator, IMAP OTP
+- Modes: Normal
+- Regions (1): FR
+- Notes: Checkout and account generation on JD Sports France.
+
+### JoueClub
+- EN URL: https://yvoraio.com/sites/joueclub/
+- FR URL: https://yvoraio.com/fr/sites/joueclub/
+- DE URL: https://yvoraio.com/de/sites/joueclub/
+- Technical Docs URL: https://docs.yvoraio.com/sites/joueclub/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator
+- Modes: Normal, Fast
+- Regions (1): FR
+- Notes: Checkout and account generation on JoueClub France.
+
+### King Dultes
+- EN URL: https://yvoraio.com/sites/kingdultes/
+- FR URL: https://yvoraio.com/fr/sites/kingdultes/
+- DE URL: https://yvoraio.com/de/sites/kingdultes/
+- Technical Docs URL: https://docs.yvoraio.com/sites/kingdultes/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (4): FR, BE, LU, CH
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on King Dultes.
+
+### King Jouet
+- EN URL: https://yvoraio.com/sites/king-jouet/
+- FR URL: https://yvoraio.com/fr/sites/king-jouet/
+- DE URL: https://yvoraio.com/de/sites/king-jouet/
+- Technical Docs URL: https://docs.yvoraio.com/sites/kingjouet/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor
+- Modes: Normal
+- Regions (1): FR
+
+### Kith
+- EN URL: https://yvoraio.com/sites/kith/
+- FR URL: https://yvoraio.com/fr/sites/kith/
+- DE URL: https://yvoraio.com/de/sites/kith/
+- Technical Docs URL: https://docs.yvoraio.com/sites/kith/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure, IMAP OTP
+- Modes: Normal
+- Regions (15): AT, BE, CA, CH, DE, ES, FR, GB, IE, IT, JP, LU, NL, PT, US
+- Notes: Account or guest checkout on Kith (EU, UK, US, CA, JP) with 3-D Secure, live per-size stock monitor and IMAP OTP account generator with reusable sessions.
+
+### La Grande Récré
+- EN URL: https://yvoraio.com/sites/la-grande-recre/
+- FR URL: https://yvoraio.com/fr/sites/la-grande-recre/
+- DE URL: https://yvoraio.com/de/sites/la-grande-recre/
+- Technical Docs URL: https://docs.yvoraio.com/sites/lagranderecre/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Normal, Cancel Payment
+- Regions (1): FR
+- Notes: Home-delivery checkout with account session reuse, Credit Card or Payment Link, 3-D Secure, online restock monitor, account generator and Cancel Payment on La Grande Récré France.
+
+### Laylo
+- EN URL: https://yvoraio.com/sites/laylo/
+- FR URL: https://yvoraio.com/fr/sites/laylo/
+- DE URL: https://yvoraio.com/de/sites/laylo/
+- Technical Docs URL: https://docs.yvoraio.com/sites/laylo/
+- Status: Active
+- Category: ticketing
+- Capabilities: Raffle
+- Modes: Presale
+- Regions (10): US, GB, FR, DE, CA, ES, IT, NL, BE, AU
+- Notes: Automated Laylo presale and RSVP drop signups with multi-date city filtering and built-in IMAP presale code scanning.
+
+### Le Coin des Barons
+- EN URL: https://yvoraio.com/sites/lecoindesbarons/
+- FR URL: https://yvoraio.com/fr/sites/lecoindesbarons/
+- DE URL: https://yvoraio.com/de/sites/lecoindesbarons/
+- Technical Docs URL: https://docs.yvoraio.com/sites/lecoindesbarons/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator, Openable Session, 3-D Secure
+- Modes: Normal, Guest
+- Regions (6): FR, BE, DE, ES, IT, LU
+- Notes: Normal (account with session reuse and clear-basket) and Guest checkout across FR, BE, DE, ES, IT and LU, real-time restock monitor (URL, PID, SKU/EAN and keywords), account generator, discount codes and 3-D Secure on Le Coin des Barons.
+
+### Lidl
+- EN URL: https://yvoraio.com/sites/lidl/
+- FR URL: https://yvoraio.com/fr/sites/lidl/
+- DE URL: https://yvoraio.com/de/sites/lidl/
+- Technical Docs URL: https://docs.yvoraio.com/sites/lidl/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor
+- Modes: Normal, Preload
+- Regions (8): FR, DE, BE, NL, ES, PL, CZ, SK
+
+### Limited Run Games
+- EN URL: https://yvoraio.com/sites/limitedrungames/
+- FR URL: https://yvoraio.com/fr/sites/limitedrungames/
+- DE URL: https://yvoraio.com/de/sites/limitedrungames/
+- Technical Docs URL: https://docs.yvoraio.com/sites/limitedrungames/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (9): US, CA, GB, FR, DE, IT, ES, NL, BE
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Limited Run Games.
+
+### Loungefly
+- EN URL: https://yvoraio.com/sites/loungefly/
+- FR URL: https://yvoraio.com/fr/sites/loungefly/
+- DE URL: https://yvoraio.com/de/sites/loungefly/
+- Technical Docs URL: https://docs.yvoraio.com/sites/loungefly/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure, IMAP OTP
+- Modes: Guest, Normal
+- Regions (37): AE, AT, BE, BG, CA, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GG, GR, HR, HU, IE, IM, IT, JE, LT, LU, LV, MT, MX, NL, NO, PL, PT, RO, SE, SI, SK, US
+- Notes: Guest and logged-in checkout on Loungefly across 37 regions, with an account generator.
+
+### Maison de la Presse
+- EN URL: https://yvoraio.com/sites/maison-de-la-presse/
+- FR URL: https://yvoraio.com/fr/sites/maison-de-la-presse/
+- DE URL: https://yvoraio.com/de/sites/maison-de-la-presse/
+- Technical Docs URL: https://docs.yvoraio.com/sites/mdlp/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure, IMAP OTP
+- Modes: Normal, Guest
+- Regions (1): FR
+- Notes: Logged-in checkout on Maison de la Presse France, with home delivery or store pickup.
+
+### ManiaTCG
+- EN URL: https://yvoraio.com/sites/maniatcg/
+- FR URL: https://yvoraio.com/fr/sites/maniatcg/
+- DE URL: https://yvoraio.com/de/sites/maniatcg/
+- Technical Docs URL: https://docs.yvoraio.com/sites/maniatcg/
+- Status: Active
+- Category: tcg
+- Capabilities: Account Generator, Raffle
+- Modes: Raffle
+- Regions (1): FR
+
+### Mattel Creations
+- EN URL: https://yvoraio.com/sites/mattel-creations/
+- FR URL: https://yvoraio.com/fr/sites/mattel-creations/
+- DE URL: https://yvoraio.com/de/sites/mattel-creations/
+- Technical Docs URL: https://docs.yvoraio.com/sites/mattel/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure, IMAP OTP
+- Modes: Normal, Preload
+- Regions (20): FR, US, AU, AT, BE, CA, CZ, DE, HU, IT, JP, MX, NL, NZ, PL, PT, SG, ES, CH, GB
+- Notes: Checkout, restock monitoring, account generation and promo-code generation on Mattel Creations, across 20 countries.
+
+### Meccha Japan
+- EN URL: https://yvoraio.com/sites/meccha-japan/
+- FR URL: https://yvoraio.com/fr/sites/meccha-japan/
+- DE URL: https://yvoraio.com/de/sites/meccha-japan/
+- Technical Docs URL: https://docs.yvoraio.com/sites/meccha/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator
+- Modes: Normal
+- Regions (1): FR
+
+### MediaMarkt
+- EN URL: https://yvoraio.com/sites/mediamarkt/
+- FR URL: https://yvoraio.com/fr/sites/mediamarkt/
+- DE URL: https://yvoraio.com/de/sites/mediamarkt/
+- Technical Docs URL: https://docs.yvoraio.com/sites/mediamarkt/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, Account Generator, Openable Session, 3-D Secure, IMAP OTP
+- Modes: Account, Account Preload, Guest, Guest Preload
+- Regions (10): BE, AT, CH, DE, ES, NL, IT, PL, HU, TR
+
+### Micromania
+- EN URL: https://yvoraio.com/sites/micromania/
+- FR URL: https://yvoraio.com/fr/sites/micromania/
+- DE URL: https://yvoraio.com/de/sites/micromania/
+- Technical Docs URL: https://docs.yvoraio.com/sites/micromania/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure, IMAP OTP
+- Modes: Normal, Fast
+- Regions (1): FR
+- Notes: Checkout and account generation on Micromania France.
+
+### Mondo
+- EN URL: https://yvoraio.com/sites/mondo/
+- FR URL: https://yvoraio.com/fr/sites/mondo/
+- DE URL: https://yvoraio.com/de/sites/mondo/
+- Technical Docs URL: https://docs.yvoraio.com/sites/mondo/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (9): US, CA, GB, FR, DE, IT, ES, NL, BE
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Mondo.
+
+### Monnaie de Paris
+- EN URL: https://yvoraio.com/sites/monnaie-de-paris/
+- FR URL: https://yvoraio.com/fr/sites/monnaie-de-paris/
+- DE URL: https://yvoraio.com/de/sites/monnaie-de-paris/
+- Technical Docs URL: https://docs.yvoraio.com/sites/monnaiedeparis/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Normal
+- Regions (12): FR, BE, CH, LU, DE, IT, ES, NL, AT, PT, GB, US
+- Notes: Official French Mint collector coin store (www.monnaiedeparis.fr): real-time restock monitoring and automated guest checkout in Normal mode with Home delivery or Colissimo Pickup (Relay) selector, multi-unit quantity support, and full 3-D Secure.
+
+### Naked CPH
+- EN URL: https://yvoraio.com/sites/nakedcph/
+- FR URL: https://yvoraio.com/fr/sites/nakedcph/
+- DE URL: https://yvoraio.com/de/sites/nakedcph/
+- Technical Docs URL: https://docs.yvoraio.com/sites/nakedcph/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (5): DK, FR, DE, GB, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Naked CPH.
+
+### NBA
+- EN URL: https://yvoraio.com/sites/nba/
+- FR URL: https://yvoraio.com/fr/sites/nba/
+- DE URL: https://yvoraio.com/de/sites/nba/
+- Technical Docs URL: https://docs.yvoraio.com/sites/nba/
+- Status: Active
+- Category: ticketing
+- Capabilities: Raffle, IMAP OTP
+- Modes: Paris, Manchester
+- Regions (1): FR
+- Notes: Free ticket-ballot entries for the NBA games in Paris and Manchester.
+
+### New Balance
+- EN URL: https://yvoraio.com/sites/new-balance/
+- FR URL: https://yvoraio.com/fr/sites/new-balance/
+- DE URL: https://yvoraio.com/de/sites/new-balance/
+- Technical Docs URL: https://docs.yvoraio.com/sites/newbalance/
+- Status: Active
+- Category: sneakers
+- Capabilities: Monitor
+- Modes: Standard
+- Regions (9): FR, DE, BE, GB, ES, IT, PT, SE, IE
+
+### Nintendo Store
+- EN URL: https://yvoraio.com/sites/nintendo-store/
+- FR URL: https://yvoraio.com/fr/sites/nintendo-store/
+- DE URL: https://yvoraio.com/de/sites/nintendo-store/
+- Technical Docs URL: https://docs.yvoraio.com/sites/nintendo/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Normal
+- Regions (11): FR, DE, GB, ES, IT, NL, BE, AT, CH, PT, IE
+
+### NOCTA
+- EN URL: https://yvoraio.com/sites/nocta/
+- FR URL: https://yvoraio.com/fr/sites/nocta/
+- DE URL: https://yvoraio.com/de/sites/nocta/
+- Technical Docs URL: https://docs.yvoraio.com/sites/nocta/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (9): FR, DE, GB, US, CA, IT, ES, NL, BE
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on NOCTA.
+
+### Noir Foncé
+- EN URL: https://yvoraio.com/sites/noirfonce/
+- FR URL: https://yvoraio.com/fr/sites/noirfonce/
+- DE URL: https://yvoraio.com/de/sites/noirfonce/
+- Technical Docs URL: https://docs.yvoraio.com/sites/noirfonce/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (7): FR, DE, ES, IT, NL, BE, GB
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Noir Foncé.
+
+### Obsidia TCG
+- EN URL: https://yvoraio.com/sites/obsidiatcg/
+- FR URL: https://yvoraio.com/fr/sites/obsidiatcg/
+- DE URL: https://yvoraio.com/de/sites/obsidiatcg/
+- Technical Docs URL: https://docs.yvoraio.com/sites/obsidiatcg/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (1): GB
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Obsidia TCG.
+
+### One Block Down
+- EN URL: https://yvoraio.com/sites/oneblockdown/
+- FR URL: https://yvoraio.com/fr/sites/oneblockdown/
+- DE URL: https://yvoraio.com/de/sites/oneblockdown/
+- Technical Docs URL: https://docs.yvoraio.com/sites/oneblockdown/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (8): IT, FR, DE, ES, NL, BE, GB, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on One Block Down.
+
+### OpenAI
+- EN URL: https://yvoraio.com/sites/openai/
+- FR URL: https://yvoraio.com/fr/sites/openai/
+- DE URL: https://yvoraio.com/de/sites/openai/
+- Technical Docs URL: https://docs.yvoraio.com/sites/openai/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Normal
+- Regions (21): FR, US, DE, ES, IT, NL, BE, PT, IE, AT, FI, GR, LU, SK, SI, EE, LV, LT, CY, MT, GB
+- Notes: Guest checkout and restock monitoring on the OpenAI supply store, in France and the US.
+
+### Overkill
+- EN URL: https://yvoraio.com/sites/overkill/
+- FR URL: https://yvoraio.com/fr/sites/overkill/
+- DE URL: https://yvoraio.com/de/sites/overkill/
+- Technical Docs URL: https://docs.yvoraio.com/sites/overkill/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Normal
+- Regions (12): AT, BE, CH, DE, ES, FR, GB, IE, IT, LU, NL, PT
+- Notes: Checkout, restock monitoring and account generation on Overkill Shop.
+
+### Palace
+- EN URL: https://yvoraio.com/sites/palace/
+- FR URL: https://yvoraio.com/fr/sites/palace/
+- DE URL: https://yvoraio.com/de/sites/palace/
+- Technical Docs URL: https://docs.yvoraio.com/sites/palace/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Normal
+- Regions (35): AT, AU, BE, BG, CA, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IT, JP, KR, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, US
+- Notes: Guest checkout across all 7 regional Palace Skateboards shops (EU, UK/World, US, CA, AU, JP, KR) with real-time URL/handle/keyword monitor, Wait-For-Monitor, discount codes, queue handling, drop captcha and 3-D Secure.
+
+### Panini
+- EN URL: https://yvoraio.com/sites/panini/
+- FR URL: https://yvoraio.com/fr/sites/panini/
+- DE URL: https://yvoraio.com/de/sites/panini/
+- Technical Docs URL: https://docs.yvoraio.com/sites/panini/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator, Openable Session, 3-D Secure, IMAP OTP
+- Modes: Normal
+- Regions (18): FR, BE, CH, DE, DK, ES, FI, GB, GR, HU, IT, NL, NO, PL, PT, RO, SE, WW
+- Notes: Guest and logged-in checkout with session reuse (single items, bundles & hobby stores), SAP Gigya account generator with IMAP verification, real-time restock monitoring and 3-D Secure across 19 official regional Panini stores.
+
+### Patta
+- EN URL: https://yvoraio.com/sites/patta/
+- FR URL: https://yvoraio.com/fr/sites/patta/
+- DE URL: https://yvoraio.com/de/sites/patta/
+- Technical Docs URL: https://docs.yvoraio.com/sites/patta/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (8): FR, NL, DE, BE, GB, IT, ES, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Patta.
+
+### Philibert
+- EN URL: https://yvoraio.com/sites/philibert/
+- FR URL: https://yvoraio.com/fr/sites/philibert/
+- DE URL: https://yvoraio.com/de/sites/philibert/
+- Technical Docs URL: https://docs.yvoraio.com/sites/philibert/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator
+- Modes: Safe Preload
+- Regions (1): FR
+- Notes: Checkout and account generation on Philibert France.
+
+### PlayStation Direct
+- EN URL: https://yvoraio.com/sites/playstation-direct/
+- FR URL: https://yvoraio.com/fr/sites/playstation-direct/
+- DE URL: https://yvoraio.com/de/sites/playstation-direct/
+- Technical Docs URL: https://docs.yvoraio.com/sites/playstation/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Normal, Fast, Hot, Save Card
+- Regions (11): FR, AT, BE, DE, ES, IT, LU, NL, PT, GB, US
+- Notes: Guest checkout (Normal/Fast), signed-in Hot mode with Use saved card, Save Card pre-setup with 3-D Secure, restock monitor and account generator across 11 PlayStation Direct stores (FR, AT, BE, DE, ES, IT, LU, NL, PT, GB, US).
+
+### Pop Mart
+- EN URL: https://yvoraio.com/sites/pop-mart/
+- FR URL: https://yvoraio.com/fr/sites/pop-mart/
+- DE URL: https://yvoraio.com/de/sites/pop-mart/
+- Technical Docs URL: https://docs.yvoraio.com/sites/popmart/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, Account Generator, Openable Session, 3-D Secure, IMAP OTP
+- Modes: Normal
+- Regions (35): AT, AU, BE, CH, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, ID, IE, IT, JP, KR, LT, LU, LV, MY, NL, NZ, PH, PL, PT, SE, SG, SI, SK, TH, VN
+- Notes: Signed-in checkout across 35 Pop Mart countries (EU, UK and APAC) with pre-login parking, clear-basket, discount codes, Standard/Express delivery, 3-D Secure, per-variant monitor (Coming Soon safe) and IMAP OTP account generator.
+
+### Premium Bandai (Maintenance)
+- EN URL: https://yvoraio.com/sites/premium-bandai/
+- FR URL: https://yvoraio.com/fr/sites/premium-bandai/
+- DE URL: https://yvoraio.com/de/sites/premium-bandai/
+- Technical Docs URL: https://docs.yvoraio.com/sites/bandai/
+- Status: Maintenance (temporarily paused in desktop client)
+- Category: tcg
+- Capabilities: Checkout, Monitor, Account Generator, IMAP OTP
+- Modes: Normal, Hype
+- Regions (7): AU, FR, HK, NZ, SG, TW, US
+
+### Private Sport Shop
+- EN URL: https://yvoraio.com/sites/private-sport-shop/
+- FR URL: https://yvoraio.com/fr/sites/private-sport-shop/
+- DE URL: https://yvoraio.com/de/sites/private-sport-shop/
+- Technical Docs URL: https://docs.yvoraio.com/sites/privatesportshop/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Normal
+- Regions (1): FR
+- Notes: Signed-in checkout on Private Sport Shop FR (nearest relay point by default or home delivery) with 3-D Secure, per-size restock monitor and account generator.
+
+### Pro:Direct Sport
+- EN URL: https://yvoraio.com/sites/prodirectsport/
+- FR URL: https://yvoraio.com/fr/sites/prodirectsport/
+- DE URL: https://yvoraio.com/de/sites/prodirectsport/
+- Technical Docs URL: https://docs.yvoraio.com/sites/prodirectsport/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Normal
+- Regions (58): AD, AL, AM, AO, AT, AU, AZ, BA, BE, BG, BY, CA, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GI, GP, GR, HR, HU, IE, IT, JP, KZ, LI, LT, LU, LV, MC, MD, ME, MF, MK, MQ, MT, NL, NO, NZ, PL, PT, RE, RO, RS, SE, SI, SK, SM, TR, UA, US, XK
+- Notes: Guest checkout across 58 Pro:Direct Sport countries (EU EUR, UK GBP and US USD) with real-time per-size monitor, Wait-For-Monitor, quantity support, discount code validation, checkout captcha handling and 3-D Secure.
+
+### PSG Billetterie
+- EN URL: https://yvoraio.com/sites/psg-billetterie/
+- FR URL: https://yvoraio.com/fr/sites/psg-billetterie/
+- DE URL: https://yvoraio.com/de/sites/psg-billetterie/
+- Technical Docs URL: https://docs.yvoraio.com/sites/psg/
+- Status: Active
+- Category: ticketing
+- Capabilities: Monitor, Account Generator, IMAP OTP
+- Modes: Standard
+- Regions (1): FR
+- Notes: PSG ticketing account generation and resale-market monitoring on billetterie.psg.fr.
+
+### Represent
+- EN URL: https://yvoraio.com/sites/represent/
+- FR URL: https://yvoraio.com/fr/sites/represent/
+- DE URL: https://yvoraio.com/de/sites/represent/
+- Technical Docs URL: https://docs.yvoraio.com/sites/represent/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (10): US, GB, FR, DE, IT, ES, NL, BE, AT, CA
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Represent.
+
+### Riot Games
+- EN URL: https://yvoraio.com/sites/riot-games/
+- FR URL: https://yvoraio.com/fr/sites/riot-games/
+- DE URL: https://yvoraio.com/de/sites/riot-games/
+- Technical Docs URL: https://docs.yvoraio.com/sites/riot/
+- Status: Active
+- Category: tcg
+- Capabilities: Account Generator, Raffle, IMAP OTP
+- Modes: Raffle
+- Regions (1): FR
+- Notes: Enter the Riftbound preorder draw with a Riot account, plus a Riot account generator.
+
+### Rockstar Games
+- EN URL: https://yvoraio.com/sites/rockstar-games/
+- FR URL: https://yvoraio.com/fr/sites/rockstar-games/
+- DE URL: https://yvoraio.com/de/sites/rockstar-games/
+- Technical Docs URL: https://docs.yvoraio.com/sites/rockstar/
+- Status: Active
+- Category: retail
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Normal
+- Regions (18): FR, DE, ES, IT, PL, GB, US, AT, BE, CH, NL, PT, IE, CA, AU, JP, KR, BR
+
+### Roland Garros
+- EN URL: https://yvoraio.com/sites/roland-garros/
+- FR URL: https://yvoraio.com/fr/sites/roland-garros/
+- DE URL: https://yvoraio.com/de/sites/roland-garros/
+- Technical Docs URL: https://docs.yvoraio.com/sites/rolandgarros/
+- Status: Active
+- Category: ticketing
+- Capabilities: Account Generator
+- Modes: Standard
+- Regions (1): FR
+
+### Secret Lair
+- EN URL: https://yvoraio.com/sites/secretlair/
+- FR URL: https://yvoraio.com/fr/sites/secretlair/
+- DE URL: https://yvoraio.com/de/sites/secretlair/
+- Technical Docs URL: https://docs.yvoraio.com/sites/secretlair/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Normal
+- Regions (37): FR, GB, US, CA, DE, ES, IT, BE, LU, AT, CH, LI, NL, PT, IE, PL, SE, DK, FI, NO, IS, CZ, SK, HU, RO, BG, GR, HR, SI, EE, LV, LT, CY, MT, BA, MK, RS
+- Notes: Guest checkout with custom quantities, promo codes and 3-D Secure plus real-time restock monitoring across 37 EU, UK and US Secret Lair countries.
+
+### Sephora
+- EN URL: https://yvoraio.com/sites/sephora/
+- FR URL: https://yvoraio.com/fr/sites/sephora/
+- DE URL: https://yvoraio.com/de/sites/sephora/
+- Technical Docs URL: https://docs.yvoraio.com/sites/sephora/
+- Status: Active
+- Category: retail
+- Capabilities: Monitor
+- Modes: Standard
+- Regions (8): FR, DE, ES, IT, PL, PT, CZ, SE
+
+### Showroomprive
+- EN URL: https://yvoraio.com/sites/showroomprive/
+- FR URL: https://yvoraio.com/fr/sites/showroomprive/
+- DE URL: https://yvoraio.com/de/sites/showroomprive/
+- Technical Docs URL: https://docs.yvoraio.com/sites/showroomprive/
+- Status: Active
+- Category: retail
+- Capabilities: Monitor, Reserve
+- Modes: Reserve
+- Regions (6): FR, ES, IT, NL, PT, BE
+
+### Sideshow Collectibles
+- EN URL: https://yvoraio.com/sites/sideshow/
+- FR URL: https://yvoraio.com/fr/sites/sideshow/
+- DE URL: https://yvoraio.com/de/sites/sideshow/
+- Technical Docs URL: https://docs.yvoraio.com/sites/sideshow/
+- Status: Active
+- Category: collectibles
+- Capabilities: Account Generator, Raffle, Openable Session, IMAP OTP
+- Modes: Raffle
+- Regions (1): WW
+- Notes: Invite-Only RSVP raffle automation (URL or SKU) and account generator with automatic IMAP email verification and session reuse.
+
+### Slam Jam
+- EN URL: https://yvoraio.com/sites/slamjam/
+- FR URL: https://yvoraio.com/fr/sites/slamjam/
+- DE URL: https://yvoraio.com/de/sites/slamjam/
+- Technical Docs URL: https://docs.yvoraio.com/sites/slamjam/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (8): IT, FR, DE, ES, NL, BE, GB, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Slam Jam.
+
+### Smyths Toys
+- EN URL: https://yvoraio.com/sites/smyths-toys/
+- FR URL: https://yvoraio.com/fr/sites/smyths-toys/
+- DE URL: https://yvoraio.com/de/sites/smyths-toys/
+- Technical Docs URL: https://docs.yvoraio.com/sites/smyths/
+- Status: Active
+- Category: tcg
+- Capabilities: Account Generator
+- Modes: Standard
+- Regions (7): FR, GB, IE, DE, AT, CH, NL
+- Notes: Account generation for Smyths Toys France.
+
+### Sneakersnstuff
+- EN URL: https://yvoraio.com/sites/sns/
+- FR URL: https://yvoraio.com/fr/sites/sns/
+- DE URL: https://yvoraio.com/de/sites/sns/
+- Technical Docs URL: https://docs.yvoraio.com/sites/sns/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (9): SE, FR, DE, GB, US, NL, BE, IT, ES
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Sneakersnstuff.
+
+### Snipes
+- EN URL: https://yvoraio.com/sites/snipes/
+- FR URL: https://yvoraio.com/fr/sites/snipes/
+- DE URL: https://yvoraio.com/de/sites/snipes/
+- Technical Docs URL: https://docs.yvoraio.com/sites/snipes/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Normal
+- Regions (10): FR, DE, BE, NL, ES, IT, AT, CH, PL, PT
+- Notes: Logged-in checkout, restock monitoring and account generation on Snipes across six regions.
+
+### SNKRS
+- EN URL: https://yvoraio.com/sites/snkrs/
+- FR URL: https://yvoraio.com/fr/sites/snkrs/
+- DE URL: https://yvoraio.com/de/sites/snkrs/
+- Technical Docs URL: https://docs.yvoraio.com/sites/snkrs/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Account Generator, Raffle, Flow, IMAP OTP
+- Modes: Flow, Raffle, Save Details, Session
+- Regions (17): FR, DE, GB, IT, ES, NL, BE, AT, PL, PT, IE, SE, DK, CH, US, CA, JP
+- Notes: Flow checkout, raffle entry and profile-save on Nike SNKRS, with a Nike account generator.
+
+### Social Status
+- EN URL: https://yvoraio.com/sites/socialstatus/
+- FR URL: https://yvoraio.com/fr/sites/socialstatus/
+- DE URL: https://yvoraio.com/de/sites/socialstatus/
+- Technical Docs URL: https://docs.yvoraio.com/sites/socialstatus/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (5): US, CA, GB, FR, DE
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Social Status.
+
+### Solebox
+- EN URL: https://yvoraio.com/sites/solebox/
+- FR URL: https://yvoraio.com/fr/sites/solebox/
+- DE URL: https://yvoraio.com/de/sites/solebox/
+- Technical Docs URL: https://docs.yvoraio.com/sites/solebox/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure
+- Modes: Normal
+- Regions (10): FR, DE, BE, NL, AT, CH, ES, IT, PL, PT
+- Notes: Logged-in checkout, restock monitoring and account generation on Solebox across six regions. A proxy is required.
+
+### Stade de France
+- EN URL: https://yvoraio.com/sites/stadedefrance/
+- FR URL: https://yvoraio.com/fr/sites/stadedefrance/
+- DE URL: https://yvoraio.com/de/sites/stadedefrance/
+- Technical Docs URL: https://docs.yvoraio.com/sites/stadedefrance/
+- Status: Active
+- Category: ticketing
+- Capabilities: Monitor, Reserve
+- Modes: Normal, Queue
+- Regions (1): FR
+- Notes: Real-time ticket availability monitoring (official & editorial URLs), virtual waiting room passage and seat reservation on billets.stadefrance.com.
+
+### Starcow Paris
+- EN URL: https://yvoraio.com/sites/starcow/
+- FR URL: https://yvoraio.com/fr/sites/starcow/
+- DE URL: https://yvoraio.com/de/sites/starcow/
+- Technical Docs URL: https://docs.yvoraio.com/sites/starcow/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (8): FR, BE, DE, IT, ES, NL, GB, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Starcow Paris.
+
+### Stussy EU
+- EN URL: https://yvoraio.com/sites/stussy/
+- FR URL: https://yvoraio.com/fr/sites/stussy/
+- DE URL: https://yvoraio.com/de/sites/stussy/
+- Technical Docs URL: https://docs.yvoraio.com/sites/stussy/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (7): FR, DE, NL, IT, ES, BE, GB
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Stussy EU.
+
+### Supreme EU
+- EN URL: https://yvoraio.com/sites/supreme-eu/
+- FR URL: https://yvoraio.com/fr/sites/supreme-eu/
+- DE URL: https://yvoraio.com/de/sites/supreme-eu/
+- Technical Docs URL: https://docs.yvoraio.com/sites/supreme/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast, Fast Preload, Safe, Safe Preload, Super Safe
+- Regions (20): FR, DE, IT, GB, AT, BE, NL, ES, PT, IE, PL, SE, DK, FI, CZ, LU, CH, NO, HU, SK
+- Notes: Guest checkout and restock monitoring on Supreme EU, with five drop modes.
+
+### Swatch
+- EN URL: https://yvoraio.com/sites/swatch/
+- FR URL: https://yvoraio.com/fr/sites/swatch/
+- DE URL: https://yvoraio.com/de/sites/swatch/
+- Technical Docs URL: https://docs.yvoraio.com/sites/swatch/
+- Status: Active
+- Category: collectibles
+- Capabilities: Monitor, Account Generator, IMAP OTP
+- Modes: Standard
+- Regions (11): AT, BE, CH, DE, ES, FR, GB, IE, IT, NL, PT
+- Notes: Swatch account generation and per-size restock monitoring on swatch.com.
+
+### The Geeky Pop
+- EN URL: https://yvoraio.com/sites/the-geeky-pop/
+- FR URL: https://yvoraio.com/fr/sites/the-geeky-pop/
+- DE URL: https://yvoraio.com/de/sites/the-geeky-pop/
+- Technical Docs URL: https://docs.yvoraio.com/sites/thegeekypop/
+- Status: Active
+- Category: collectibles
+- Capabilities: Checkout, Monitor, Account Generator, 3-D Secure, IMAP OTP
+- Modes: Normal
+- Regions (1): FR
+- Notes: Checkout and account generation on The Geeky Pop France.
+
+### Ticketmaster
+- EN URL: https://yvoraio.com/sites/ticketmaster/
+- FR URL: https://yvoraio.com/fr/sites/ticketmaster/
+- DE URL: https://yvoraio.com/de/sites/ticketmaster/
+- Technical Docs URL: https://docs.yvoraio.com/sites/ticketmaster/
+- Status: Active
+- Category: ticketing
+- Capabilities: Monitor, Account Generator, IMAP OTP
+- Modes: Standard
+- Regions (1): FR
+- Notes: Ticketmaster France account generation and ticket availability monitoring, primary and resale.
+
+### Topps
+- EN URL: https://yvoraio.com/sites/topps/
+- FR URL: https://yvoraio.com/fr/sites/topps/
+- DE URL: https://yvoraio.com/de/sites/topps/
+- Technical Docs URL: https://docs.yvoraio.com/sites/topps/
+- Status: Active
+- Category: tcg
+- Capabilities: Checkout, Monitor, 3-D Secure, IMAP OTP
+- Modes: Normal, Preload
+- Regions (7): FR, GB, DE, ES, IT, US, JP
+- Notes: Checkout and restock monitoring on Topps France, with keyword product search.
+
+### Trapstar London
+- EN URL: https://yvoraio.com/sites/trapstar/
+- FR URL: https://yvoraio.com/fr/sites/trapstar/
+- DE URL: https://yvoraio.com/de/sites/trapstar/
+- Technical Docs URL: https://docs.yvoraio.com/sites/trapstar/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (8): GB, FR, DE, NL, BE, IT, ES, US
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Trapstar London.
+
+### Travis Scott
+- EN URL: https://yvoraio.com/sites/travis-scott/
+- FR URL: https://yvoraio.com/fr/sites/travis-scott/
+- DE URL: https://yvoraio.com/de/sites/travis-scott/
+- Technical Docs URL: https://docs.yvoraio.com/sites/travisscott/
+- Status: Active
+- Category: sneakers
+- Capabilities: Raffle
+- Modes: Raffle
+- Regions (1): US
+
+### Undefeated
+- EN URL: https://yvoraio.com/sites/undefeated/
+- FR URL: https://yvoraio.com/fr/sites/undefeated/
+- DE URL: https://yvoraio.com/de/sites/undefeated/
+- Technical Docs URL: https://docs.yvoraio.com/sites/undefeated/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (9): US, CA, GB, FR, DE, IT, ES, NL, BE
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Undefeated.
+
+### Union LA
+- EN URL: https://yvoraio.com/sites/unionla/
+- FR URL: https://yvoraio.com/fr/sites/unionla/
+- DE URL: https://yvoraio.com/de/sites/unionla/
+- Technical Docs URL: https://docs.yvoraio.com/sites/unionla/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (3): US, GB, FR
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on Union LA.
+
+### Vans
+- EN URL: https://yvoraio.com/sites/vans/
+- FR URL: https://yvoraio.com/fr/sites/vans/
+- DE URL: https://yvoraio.com/de/sites/vans/
+- Technical Docs URL: https://docs.yvoraio.com/sites/vans/
+- Status: Active
+- Category: sneakers
+- Capabilities: Checkout, Monitor
+- Modes: Normal, Preload
+- Regions (17): FR, DE, GB, IT, ES, NL, BE, AT, CH, IE, LU, PT, PL, SE, DK, FI, CZ
+
+### Veepee
+- EN URL: https://yvoraio.com/sites/veepee/
+- FR URL: https://yvoraio.com/fr/sites/veepee/
+- DE URL: https://yvoraio.com/de/sites/veepee/
+- Technical Docs URL: https://docs.yvoraio.com/sites/veepee/
+- Status: Active
+- Category: retail
+- Capabilities: Monitor, Reserve
+- Modes: Reserve
+- Regions (6): FR, DE, ES, IT, BE, NL
+
+### YoungLA EU
+- EN URL: https://yvoraio.com/sites/youngla/
+- FR URL: https://yvoraio.com/fr/sites/youngla/
+- DE URL: https://yvoraio.com/de/sites/youngla/
+- Technical Docs URL: https://docs.yvoraio.com/sites/youngla/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, 3-D Secure
+- Modes: Fast
+- Regions (7): FR, DE, GB, IT, ES, NL, BE
+- Notes: Fast Shopify Checkout One, restock monitoring, discount codes and 3-D Secure on YoungLA EU.
+
+### Zalando
+- EN URL: https://yvoraio.com/sites/zalando/
+- FR URL: https://yvoraio.com/fr/sites/zalando/
+- DE URL: https://yvoraio.com/de/sites/zalando/
+- Technical Docs URL: https://docs.yvoraio.com/sites/zalando/
+- Status: Active
+- Category: fashion
+- Capabilities: Checkout, Monitor, Account Generator, Openable Session, IMAP OTP
+- Modes: Normal, Session, Zalando Plus, Newsletter, Lounge, Gift card
+- Regions (22): FR, DE, GB, IT, ES, NL, BE, AT, CH, PL, SE, DK, FI, NO, IE, CZ, SK, HU, RO, HR, SI, PT
+- Notes: Checkout, account-only jobs and account generation on Zalando across seven regions.
+
+## Official Links
+
+- Website: https://yvoraio.com
+- Public Documentation: https://docs.yvoraio.com/
+- Discord: https://discord.gg/gFPXg9KUfD
+- Apple App Store (iOS Companion): https://apps.apple.com/app/yvoraio/id6840320209
+- Google Play (Android Companion): https://play.google.com/store/apps/details?id=com.yvoraio.app
+- Status: https://yvoraio.com/status/
+- Terms: https://yvoraio.com/terms/
+- Privacy: https://yvoraio.com/privacy/
